@@ -1,0 +1,303 @@
+{
+  "character": "Anaghim",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "directions": [
+    "down",
+    "down-left",
+    "left",
+    "up-left",
+    "up",
+    "up-right",
+    "right",
+    "down-right"
+  ],
+  "animations": {
+    "idle": {
+      "down": {
+        "frames": [
+          "frames/map-gait/idle/down/frame_00.png"
+        ],
+        "loop": true,
+        "frameDuration": 165
+      },
+      "down-left": {
+        "frames": [
+          "frames/map-gait/idle/down-left/frame_00.png"
+        ],
+        "loop": true,
+        "frameDuration": 165
+      },
+      "left": {
+        "frames": [
+          "frames/map-gait/idle/left/frame_00.png"
+        ],
+        "loop": true,
+        "frameDuration": 165
+      },
+      "up-left": {
+        "frames": [
+          "frames/map-gait/idle/up-left/frame_00.png"
+        ],
+        "loop": true,
+        "frameDuration": 165
+      },
+      "up": {
+        "frames": [
+          "frames/map-gait/idle/up/frame_00.png"
+        ],
+        "loop": true,
+        "frameDuration": 165
+      },
+      "up-right": {
+        "frames": [
+          "frames/map-gait/idle/up-right/frame_00.png"
+        ],
+        "loop": true,
+        "frameDuration": 165
+      },
+      "right": {
+        "frames": [
+          "frames/map-gait/idle/right/frame_00.png"
+        ],
+        "loop": true,
+        "frameDuration": 165
+      },
+      "down-right": {
+        "frames": [
+          "frames/map-gait/idle/down-right/frame_00.png"
+        ],
+        "loop": true,
+        "frameDuration": 165
+      }
+    },
+    "walk": {
+      "down": {
+        "frames": [
+          "frames/map-gait/walk/down/frame_00.png",
+          "frames/map-gait/walk/down/frame_01.png",
+          "frames/map-gait/walk/down/frame_02.png",
+          "frames/map-gait/walk/down/frame_03.png",
+          "frames/map-gait/walk/down/frame_04.png",
+          "frames/map-gait/walk/down/frame_05.png",
+          "frames/map-gait/walk/down/frame_06.png",
+          "frames/map-gait/walk/down/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 90
+      },
+      "down-left": {
+        "frames": [
+          "frames/map-gait/walk/down-left/frame_00.png",
+          "frames/map-gait/walk/down-left/frame_01.png",
+          "frames/map-gait/walk/down-left/frame_02.png",
+          "frames/map-gait/walk/down-left/frame_03.png",
+          "frames/map-gait/walk/down-left/frame_04.png",
+          "frames/map-gait/walk/down-left/frame_05.png",
+          "frames/map-gait/walk/down-left/frame_06.png",
+          "frames/map-gait/walk/down-left/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 90
+      },
+      "left": {
+        "frames": [
+          "frames/map-gait/walk/left/frame_00.png",
+          "frames/map-gait/walk/left/frame_01.png",
+          "frames/map-gait/walk/left/frame_02.png",
+          "frames/map-gait/walk/left/frame_03.png",
+          "frames/map-gait/walk/left/frame_04.png",
+          "frames/map-gait/walk/left/frame_05.png",
+          "frames/map-gait/walk/left/frame_06.png",
+          "frames/map-gait/walk/left/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 90
+      },
+      "up-left": {
+        "frames": [
+          "frames/map-gait/walk/up-left/frame_00.png",
+          "frames/map-gait/walk/up-left/frame_01.png",
+          "frames/map-gait/walk/up-left/frame_02.png",
+          "frames/map-gait/walk/up-left/frame_03.png",
+          "frames/map-gait/walk/up-left/frame_04.png",
+          "frames/map-gait/walk/up-left/frame_05.png",
+          "frames/map-gait/walk/up-left/frame_06.png",
+          "frames/map-gait/walk/up-left/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 90
+      },
+      "up": {
+        "frames": [
+          "frames/map-gait/walk/up/frame_00.png",
+          "frames/map-gait/walk/up/frame_01.png",
+          "frames/map-gait/walk/up/frame_02.png",
+          "frames/map-gait/walk/up/frame_03.png",
+          "frames/map-gait/walk/up/frame_04.png",
+          "frames/map-gait/walk/up/frame_05.png",
+          "frames/map-gait/walk/up/frame_06.png",
+          "frames/map-gait/walk/up/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 90
+      },
+      "up-right": {
+        "frames": [
+          "frames/map-gait/walk/up-right/frame_00.png",
+          "frames/map-gait/walk/up-right/frame_01.png",
+          "frames/map-gait/walk/up-right/frame_02.png",
+          "frames/map-gait/walk/up-right/frame_03.png",
+          "frames/map-gait/walk/up-right/frame_04.png",
+          "frames/map-gait/walk/up-right/frame_05.png",
+          "frames/map-gait/walk/up-right/frame_06.png",
+          "frames/map-gait/walk/up-right/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 90
+      },
+      "right": {
+        "frames": [
+          "frames/map-gait/walk/right/frame_00.png",
+          "frames/map-gait/walk/right/frame_01.png",
+          "frames/map-gait/walk/right/frame_02.png",
+          "frames/map-gait/walk/right/frame_03.png",
+          "frames/map-gait/walk/right/frame_04.png",
+          "frames/map-gait/walk/right/frame_05.png",
+          "frames/map-gait/walk/right/frame_06.png",
+          "frames/map-gait/walk/right/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 90
+      },
+      "down-right": {
+        "frames": [
+          "frames/map-gait/walk/down-right/frame_00.png",
+          "frames/map-gait/walk/down-right/frame_01.png",
+          "frames/map-gait/walk/down-right/frame_02.png",
+          "frames/map-gait/walk/down-right/frame_03.png",
+          "frames/map-gait/walk/down-right/frame_04.png",
+          "frames/map-gait/walk/down-right/frame_05.png",
+          "frames/map-gait/walk/down-right/frame_06.png",
+          "frames/map-gait/walk/down-right/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 90
+      }
+    },
+    "run": {
+      "down": {
+        "frames": [
+          "frames/map-gait/run/down/frame_00.png",
+          "frames/map-gait/run/down/frame_01.png",
+          "frames/map-gait/run/down/frame_02.png",
+          "frames/map-gait/run/down/frame_03.png",
+          "frames/map-gait/run/down/frame_04.png",
+          "frames/map-gait/run/down/frame_05.png",
+          "frames/map-gait/run/down/frame_06.png",
+          "frames/map-gait/run/down/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 65
+      },
+      "down-left": {
+        "frames": [
+          "frames/map-gait/run/down-left/frame_00.png",
+          "frames/map-gait/run/down-left/frame_01.png",
+          "frames/map-gait/run/down-left/frame_02.png",
+          "frames/map-gait/run/down-left/frame_03.png",
+          "frames/map-gait/run/down-left/frame_04.png",
+          "frames/map-gait/run/down-left/frame_05.png",
+          "frames/map-gait/run/down-left/frame_06.png",
+          "frames/map-gait/run/down-left/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 65
+      },
+      "left": {
+        "frames": [
+          "frames/map-gait/run/left/frame_00.png",
+          "frames/map-gait/run/left/frame_01.png",
+          "frames/map-gait/run/left/frame_02.png",
+          "frames/map-gait/run/left/frame_03.png",
+          "frames/map-gait/run/left/frame_04.png",
+          "frames/map-gait/run/left/frame_05.png",
+          "frames/map-gait/run/left/frame_06.png",
+          "frames/map-gait/run/left/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 65
+      },
+      "up-left": {
+        "frames": [
+          "frames/map-gait/run/up-left/frame_00.png",
+          "frames/map-gait/run/up-left/frame_01.png",
+          "frames/map-gait/run/up-left/frame_02.png",
+          "frames/map-gait/run/up-left/frame_03.png",
+          "frames/map-gait/run/up-left/frame_04.png",
+          "frames/map-gait/run/up-left/frame_05.png",
+          "frames/map-gait/run/up-left/frame_06.png",
+          "frames/map-gait/run/up-left/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 65
+      },
+      "up": {
+        "frames": [
+          "frames/map-gait/run/up/frame_00.png",
+          "frames/map-gait/run/up/frame_01.png",
+          "frames/map-gait/run/up/frame_02.png",
+          "frames/map-gait/run/up/frame_03.png",
+          "frames/map-gait/run/up/frame_04.png",
+          "frames/map-gait/run/up/frame_05.png",
+          "frames/map-gait/run/up/frame_06.png",
+          "frames/map-gait/run/up/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 65
+      },
+      "up-right": {
+        "frames": [
+          "frames/map-gait/run/up-right/frame_00.png",
+          "frames/map-gait/run/up-right/frame_01.png",
+          "frames/map-gait/run/up-right/frame_02.png",
+          "frames/map-gait/run/up-right/frame_03.png",
+          "frames/map-gait/run/up-right/frame_04.png",
+          "frames/map-gait/run/up-right/frame_05.png",
+          "frames/map-gait/run/up-right/frame_06.png",
+          "frames/map-gait/run/up-right/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 65
+      },
+      "right": {
+        "frames": [
+          "frames/map-gait/run/right/frame_00.png",
+          "frames/map-gait/run/right/frame_01.png",
+          "frames/map-gait/run/right/frame_02.png",
+          "frames/map-gait/run/right/frame_03.png",
+          "frames/map-gait/run/right/frame_04.png",
+          "frames/map-gait/run/right/frame_05.png",
+          "frames/map-gait/run/right/frame_06.png",
+          "frames/map-gait/run/right/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 65
+      },
+      "down-right": {
+        "frames": [
+          "frames/map-gait/run/down-right/frame_00.png",
+          "frames/map-gait/run/down-right/frame_01.png",
+          "frames/map-gait/run/down-right/frame_02.png",
+          "frames/map-gait/run/down-right/frame_03.png",
+          "frames/map-gait/run/down-right/frame_04.png",
+          "frames/map-gait/run/down-right/frame_05.png",
+          "frames/map-gait/run/down-right/frame_06.png",
+          "frames/map-gait/run/down-right/frame_07.png"
+        ],
+        "loop": true,
+        "frameDuration": 65
+      }
+    }
+  }
+}

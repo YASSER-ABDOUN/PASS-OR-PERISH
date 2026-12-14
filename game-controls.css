@@ -1,0 +1,21 @@
+.keyboard-setting {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+:is(#keyboard-layout, #zoom) {
+  color-scheme: dark;
+  background: #281539;
+  color: #ffdcaa;
+  border: 1px solid #bd90c3;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font: 600 15px Georgia, serif;
+  cursor: pointer;
+}
+:is(#keyboard-layout, #zoom):is(:hover,:focus-visible) {
+  border-color: #ffdc93;
+  outline: 1px solid #ecaf61;
+  outline-offset: 2px;
+}

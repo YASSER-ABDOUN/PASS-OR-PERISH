@@ -1,0 +1,76 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="menu/loading.css">
+<title>Side Fight | Pass or Perish</title>
+<link rel="stylesheet" href="death-menu.css">
+<link rel="stylesheet" href="game-controls.css">
+<link rel="stylesheet" href="menu/buttons.css">
+<style>
+body{margin:0;background:#0c0616;display:grid;place-items:center;height:100dvh;color:#ffe5bb}
+canvas{width:min(100vw,177.777vh)}
+p{position:absolute;background:#180d26;padding:1em;font:22px Georgia}
+#battle-pause{
+  box-sizing:border-box;width:min(390px,92vw);max-height:92dvh;padding:0 0 16px;
+  color:#ffe4b2;background:radial-gradient(ellipse at top,#462462,#19092c 82%);
+  border:2px solid #efaef6;border-radius:6px;text-align:center;scrollbar-width:thin;
+  box-shadow:0 0 0 3px #38194d,0 0 0 5px #10061d,0 0 38px #b560e579;
+}
+#battle-pause::backdrop{background:#0e0321b8;backdrop-filter:blur(4px)}
+#battle-title{
+  margin:0;padding:18px 0;font:bold 34px Georgia;text-shadow:0 2px 4px #140724;
+  background:linear-gradient(#17082b66,#160922ef),url("menu/assets/background.jpg") center 45%/cover;
+  border-bottom:2px solid #e0ad7a;
+}
+#battle-title::before,#battle-title::after{content:"\2726";margin:0 15px;font-size:20px;color:#ffc4ef}
+#battle-pause .keyboard-setting{margin:16px 7% 12px;font:bold 16px Georgia}
+#battle-pause button{display:block;width:min(250px,90%);height:60px;margin:4px auto 0}
+#battle-pause kbd{font:12px system-ui;border:1px solid #bf926b;border-radius:4px;padding:2px 5px;margin-left:6px}
+@media(max-height:470px){
+  #battle-title{padding:6px;font-size:25px}
+  #battle-pause .keyboard-setting{margin-block:6px}
+  #battle-pause button{height:44px;width:206px;font-size:17px}
+}
+</style>
+<canvas width="1280" height="720" aria-label="Side Fight"></canvas>
+<dialog id="battle-pause" aria-labelledby="battle-title">
+  <h2 id="battle-title">Paused</h2>
+  <label class="keyboard-setting">Keyboard
+    <select id="keyboard-layout">
+      <option value="auto">Auto</option>
+      <option>QWERTY</option>
+      <option>AZERTY</option>
+    </select>
+  </label>
+  <div style="font:15px/1.7 Georgia;color:#f6dbff;margin-bottom:16px">
+    <span data-key="left"></span> / D &nbsp; Move &nbsp; &middot; &nbsp; <span data-key="jump"></span> &nbsp; Jump<br>
+    Space &nbsp; Attack &nbsp; &middot; &nbsp; <span data-key="skill"></span> / E &nbsp; Skills<br>
+    M &nbsp; Audio &nbsp; &middot; &nbsp; V &nbsp; Motion
+  </div>
+  <button class="menu-button" id="continue-fight" autofocus>Resume <kbd>Esc</kbd></button>
+  <button class="menu-button" id="leave-fight">Retreat</button>
+</dialog>
+<p hidden></p>
+<section id="death" role="dialog" aria-modal="true" aria-labelledby="death-title" aria-describedby="death-cause" hidden>
+  <div class="death-card">
+    <header>
+      <svg class="death-seal" viewBox="0 0 400 60" aria-hidden="true" fill="none" stroke="currentColor">
+        <path d="M0 31h154l13-6 15 6-15 6-13-6 M400 31H246l-13-6-15 6 15 6 13-6"/>
+        <path d="M200 2l18 29-18 26-18-26z M190 9l-14 22 14 21 M210 9l14 22-14 21"/>
+        <path d="M200 13l10 18-10 15-10-15z" fill="#bb2349"/>
+        <path d="M200 13v18h-10z" fill="#ffd4ab" stroke="none"/>
+      </svg>
+      <h2 id="death-title">YOU DIED</h2>
+      <div id="death-cause"></div>
+    </header>
+    <div class="death-actions">
+      <button type="button" aria-keyshortcuts="R">Restart</button>
+      <button type="button">Main Menu</button>
+    </div>
+  </div>
+</section>
+<script src="menu/campfire.js"></script>
+<script>campScreen.show()</script>
+<script type="module" src="side-fight.js"></script>
+</html>

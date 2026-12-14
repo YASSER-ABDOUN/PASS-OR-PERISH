@@ -1,0 +1,73 @@
+﻿#finale {
+  padding:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;
+  border:0;background:#160927;color:#ffe5ae;font:18px Georgia,serif;text-align:center;
+}
+#finale[open]{display:grid;place-items:center}
+#finale::backdrop{background:#140720}
+#finale>canvas{position:absolute;width:min(100vw,177.778dvh);height:auto;pointer-events:none}
+#finale button {
+  background:transparent url("menu/assets/button.png") center/100% 100% no-repeat;
+  font:bold clamp(16px,2.5vmin,23px) Georgia;color:#ffe3ac;border:0;
+  width:min(255px,65vw);height:clamp(42px,7.5dvh,60px);transition:scale .15s,filter .15s;
+}
+#finale button:is(:focus-visible,:hover){outline:none;scale:1.07;filter:brightness(1.35) drop-shadow(0 0 6px #db7bff)}
+#finale .skip{position:absolute;bottom:3%;right:3%;width:110px;height:39px;font-size:16px}
+#finale .diploma,#finale .credits {
+  position:relative;width:min(90vw,570px);padding:clamp(14px,3vh,34px) clamp(15px,4vw,46px);
+  border:6px double #b88240;background:radial-gradient(ellipse,#fff9e2,#eac486);
+  color:#432340;box-shadow:0 0 0 5px #4e2941,0 0 65px #ffbc6a65;
+  font-size:clamp(14px,2.4vmin,20px);
+}
+#finale.legend .diploma {border-color:#ab681b;box-shadow:0 0 0 5px #ffda73,0 0 95px #ffbe5e99}
+#finale h2,#finale h3,#finale p{margin:.48em 0}
+#finale small{text-transform:uppercase;font:700 .74em system-ui;letter-spacing:.12em}
+.graduate-photo {width:clamp(65px,14vh,118px);border:4px double #c68d52;border-radius:50%;background:#342246}
+.diploma h3{letter-spacing:.14em}
+.diploma div{display:flex;justify-content:space-between;border-bottom:1px solid #ae804d80;padding:.48em 0}
+.diploma b {color:#285447}
+.diploma strong{display:block;margin-top:1em;color:#7a3b26}
+.final-caption{position:absolute;top:12%;width:100%;text-shadow:0 3px 6px #180b23,0 0 20px #190e26;background:linear-gradient(90deg,transparent,#230d32aa,transparent);padding:12px}
+#finale .final-caption h2{font-size:clamp(25px,5vw,66px);margin:.12em 0}
+#finale .final-menu{position:relative;display:grid;justify-items:center;gap:7px;padding:22px;background:radial-gradient(ellipse,#5c256788,transparent 70%)}
+.final-menu img{width:min(75vw,580px,94vh)}
+#finale .final-menu h2{font-size:clamp(21px,4vmin,37px);margin:0}
+.final-menu small{margin-bottom:14px;color:#efc1ff}
+#finale.legend .final-menu small{color:#ffdd73}
+#finale .credits{background:#231132;color:#ffe3b8;border-color:#c787cf}
+.credits p{line-height:1.6}
+@media(prefers-reduced-motion:no-preference){
+  #finale :is(.diploma,.final-menu,.final-caption,.credits){animation:final-in .65s both}
+  #finale .diploma div,#finale .diploma strong{animation:final-in .65s both 1.1s}
+  #finale .diploma div:nth-of-type(2){animation-delay:2.1s}
+  #finale .diploma div:nth-of-type(3){animation-delay:3.1s}
+  #finale .diploma strong{animation-delay:4.2s}
+}
+@keyframes final-in {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-height:490px){
+  #finale .diploma{padding:7px 4%}
+  #finale .diploma div{padding:.2em}
+  #finale .skip{bottom:1%;right:1%;width:84px}
+  #finale .final-menu img{width:min(45vw,52vh)}
+  #finale .final-menu{gap:2px;padding:6px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  #finale .diploma strong {overflow:hidden;white-space:nowrap;animation:final-type 1.35s steps(28) 4.2s both}
+  #finale .diploma {animation:final-in .65s both,final-glow 1.2s ease-out}
+  @keyframes final-type {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  @keyframes final-glow {from{filter:brightness(1.55)}to{filter:brightness(1)}}
+}
+@media(max-width:430px){.diploma strong{font-size:3.2vw}}
+#finale .graduate-photo {
+  display:block;position:relative;overflow:hidden;aspect-ratio:1;margin:0 auto;
+  width:clamp(76px,17vh,146px);background:radial-gradient(circle,#a171a9,#2b1544);
+  box-shadow:0 0 0 2px #fce1a1,0 4px 12px #5d331d66;
+}
+.graduate-photo img {position:absolute;width:225%;height:auto;max-width:none;top:3%}
+#finale .credits {max-height:92dvh;overflow:auto;scrollbar-color:#dcb56b #211032}
+#finale .credits small {color:#e2a8ff}
+#finale .developers {
+  list-style:none;margin:.6em 0 1em;padding:0 0 .85em;border-bottom:1px solid #aa834c;
+  font:bold clamp(14px,2.3vmin,20px)/1.65 Georgia;color:#ffe3a0;letter-spacing:.045em;
+}
+@media(max-height:490px){#finale .graduate-photo{width:58px}}

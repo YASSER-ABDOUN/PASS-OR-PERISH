@@ -1,0 +1,303 @@
+{
+  "name": "Manar",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "directions": [
+    "down",
+    "down-left",
+    "left",
+    "up-left",
+    "up",
+    "up-right",
+    "right",
+    "down-right"
+  ],
+  "animations": {
+    "idle": {
+      "down": {
+        "frames": [
+          "frames/map-gait/idle/down/manar_idle_s_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      },
+      "down-left": {
+        "frames": [
+          "frames/map-gait/idle/down-left/manar_idle_sw_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      },
+      "left": {
+        "frames": [
+          "frames/map-gait/idle/left/manar_idle_w_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      },
+      "up-left": {
+        "frames": [
+          "frames/map-gait/idle/up-left/manar_idle_nw_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      },
+      "up": {
+        "frames": [
+          "frames/map-gait/idle/up/manar_idle_n_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      },
+      "up-right": {
+        "frames": [
+          "frames/map-gait/idle/up-right/manar_idle_ne_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      },
+      "right": {
+        "frames": [
+          "frames/map-gait/idle/right/manar_idle_e_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      },
+      "down-right": {
+        "frames": [
+          "frames/map-gait/idle/down-right/manar_idle_se_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      }
+    },
+    "walk": {
+      "down": {
+        "frames": [
+          "frames/map-gait/walk/down/manar_walk_s_01.png",
+          "frames/map-gait/walk/down/manar_walk_s_02.png",
+          "frames/map-gait/walk/down/manar_walk_s_03.png",
+          "frames/map-gait/walk/down/manar_walk_s_04.png",
+          "frames/map-gait/walk/down/manar_walk_s_05.png",
+          "frames/map-gait/walk/down/manar_walk_s_06.png",
+          "frames/map-gait/walk/down/manar_walk_s_07.png",
+          "frames/map-gait/walk/down/manar_walk_s_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      },
+      "down-left": {
+        "frames": [
+          "frames/map-gait/walk/down-left/manar_walk_sw_01.png",
+          "frames/map-gait/walk/down-left/manar_walk_sw_02.png",
+          "frames/map-gait/walk/down-left/manar_walk_sw_03.png",
+          "frames/map-gait/walk/down-left/manar_walk_sw_04.png",
+          "frames/map-gait/walk/down-left/manar_walk_sw_05.png",
+          "frames/map-gait/walk/down-left/manar_walk_sw_06.png",
+          "frames/map-gait/walk/down-left/manar_walk_sw_07.png",
+          "frames/map-gait/walk/down-left/manar_walk_sw_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      },
+      "left": {
+        "frames": [
+          "frames/map-gait/walk/left/manar_walk_w_01.png",
+          "frames/map-gait/walk/left/manar_walk_w_02.png",
+          "frames/map-gait/walk/left/manar_walk_w_03.png",
+          "frames/map-gait/walk/left/manar_walk_w_04.png",
+          "frames/map-gait/walk/left/manar_walk_w_05.png",
+          "frames/map-gait/walk/left/manar_walk_w_06.png",
+          "frames/map-gait/walk/left/manar_walk_w_07.png",
+          "frames/map-gait/walk/left/manar_walk_w_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      },
+      "up-left": {
+        "frames": [
+          "frames/map-gait/walk/up-left/manar_walk_nw_01.png",
+          "frames/map-gait/walk/up-left/manar_walk_nw_02.png",
+          "frames/map-gait/walk/up-left/manar_walk_nw_03.png",
+          "frames/map-gait/walk/up-left/manar_walk_nw_04.png",
+          "frames/map-gait/walk/up-left/manar_walk_nw_05.png",
+          "frames/map-gait/walk/up-left/manar_walk_nw_06.png",
+          "frames/map-gait/walk/up-left/manar_walk_nw_07.png",
+          "frames/map-gait/walk/up-left/manar_walk_nw_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      },
+      "up": {
+        "frames": [
+          "frames/map-gait/walk/up/manar_walk_n_01.png",
+          "frames/map-gait/walk/up/manar_walk_n_02.png",
+          "frames/map-gait/walk/up/manar_walk_n_03.png",
+          "frames/map-gait/walk/up/manar_walk_n_04.png",
+          "frames/map-gait/walk/up/manar_walk_n_05.png",
+          "frames/map-gait/walk/up/manar_walk_n_06.png",
+          "frames/map-gait/walk/up/manar_walk_n_07.png",
+          "frames/map-gait/walk/up/manar_walk_n_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      },
+      "up-right": {
+        "frames": [
+          "frames/map-gait/walk/up-right/manar_walk_ne_01.png",
+          "frames/map-gait/walk/up-right/manar_walk_ne_02.png",
+          "frames/map-gait/walk/up-right/manar_walk_ne_03.png",
+          "frames/map-gait/walk/up-right/manar_walk_ne_04.png",
+          "frames/map-gait/walk/up-right/manar_walk_ne_05.png",
+          "frames/map-gait/walk/up-right/manar_walk_ne_06.png",
+          "frames/map-gait/walk/up-right/manar_walk_ne_07.png",
+          "frames/map-gait/walk/up-right/manar_walk_ne_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      },
+      "right": {
+        "frames": [
+          "frames/map-gait/walk/right/manar_walk_e_01.png",
+          "frames/map-gait/walk/right/manar_walk_e_02.png",
+          "frames/map-gait/walk/right/manar_walk_e_03.png",
+          "frames/map-gait/walk/right/manar_walk_e_04.png",
+          "frames/map-gait/walk/right/manar_walk_e_05.png",
+          "frames/map-gait/walk/right/manar_walk_e_06.png",
+          "frames/map-gait/walk/right/manar_walk_e_07.png",
+          "frames/map-gait/walk/right/manar_walk_e_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      },
+      "down-right": {
+        "frames": [
+          "frames/map-gait/walk/down-right/manar_walk_se_01.png",
+          "frames/map-gait/walk/down-right/manar_walk_se_02.png",
+          "frames/map-gait/walk/down-right/manar_walk_se_03.png",
+          "frames/map-gait/walk/down-right/manar_walk_se_04.png",
+          "frames/map-gait/walk/down-right/manar_walk_se_05.png",
+          "frames/map-gait/walk/down-right/manar_walk_se_06.png",
+          "frames/map-gait/walk/down-right/manar_walk_se_07.png",
+          "frames/map-gait/walk/down-right/manar_walk_se_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      }
+    },
+    "run": {
+      "down": {
+        "frames": [
+          "frames/map-gait/run/down/manar_run_s_01.png",
+          "frames/map-gait/run/down/manar_run_s_02.png",
+          "frames/map-gait/run/down/manar_run_s_03.png",
+          "frames/map-gait/run/down/manar_run_s_04.png",
+          "frames/map-gait/run/down/manar_run_s_05.png",
+          "frames/map-gait/run/down/manar_run_s_06.png",
+          "frames/map-gait/run/down/manar_run_s_07.png",
+          "frames/map-gait/run/down/manar_run_s_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      },
+      "down-left": {
+        "frames": [
+          "frames/map-gait/run/down-left/manar_run_sw_01.png",
+          "frames/map-gait/run/down-left/manar_run_sw_02.png",
+          "frames/map-gait/run/down-left/manar_run_sw_03.png",
+          "frames/map-gait/run/down-left/manar_run_sw_04.png",
+          "frames/map-gait/run/down-left/manar_run_sw_05.png",
+          "frames/map-gait/run/down-left/manar_run_sw_06.png",
+          "frames/map-gait/run/down-left/manar_run_sw_07.png",
+          "frames/map-gait/run/down-left/manar_run_sw_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      },
+      "left": {
+        "frames": [
+          "frames/map-gait/run/left/manar_run_w_01.png",
+          "frames/map-gait/run/left/manar_run_w_02.png",
+          "frames/map-gait/run/left/manar_run_w_03.png",
+          "frames/map-gait/run/left/manar_run_w_04.png",
+          "frames/map-gait/run/left/manar_run_w_05.png",
+          "frames/map-gait/run/left/manar_run_w_06.png",
+          "frames/map-gait/run/left/manar_run_w_07.png",
+          "frames/map-gait/run/left/manar_run_w_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      },
+      "up-left": {
+        "frames": [
+          "frames/map-gait/run/up-left/manar_run_nw_01.png",
+          "frames/map-gait/run/up-left/manar_run_nw_02.png",
+          "frames/map-gait/run/up-left/manar_run_nw_03.png",
+          "frames/map-gait/run/up-left/manar_run_nw_04.png",
+          "frames/map-gait/run/up-left/manar_run_nw_05.png",
+          "frames/map-gait/run/up-left/manar_run_nw_06.png",
+          "frames/map-gait/run/up-left/manar_run_nw_07.png",
+          "frames/map-gait/run/up-left/manar_run_nw_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      },
+      "up": {
+        "frames": [
+          "frames/map-gait/run/up/manar_run_n_01.png",
+          "frames/map-gait/run/up/manar_run_n_02.png",
+          "frames/map-gait/run/up/manar_run_n_03.png",
+          "frames/map-gait/run/up/manar_run_n_04.png",
+          "frames/map-gait/run/up/manar_run_n_05.png",
+          "frames/map-gait/run/up/manar_run_n_06.png",
+          "frames/map-gait/run/up/manar_run_n_07.png",
+          "frames/map-gait/run/up/manar_run_n_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      },
+      "up-right": {
+        "frames": [
+          "frames/map-gait/run/up-right/manar_run_ne_01.png",
+          "frames/map-gait/run/up-right/manar_run_ne_02.png",
+          "frames/map-gait/run/up-right/manar_run_ne_03.png",
+          "frames/map-gait/run/up-right/manar_run_ne_04.png",
+          "frames/map-gait/run/up-right/manar_run_ne_05.png",
+          "frames/map-gait/run/up-right/manar_run_ne_06.png",
+          "frames/map-gait/run/up-right/manar_run_ne_07.png",
+          "frames/map-gait/run/up-right/manar_run_ne_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      },
+      "right": {
+        "frames": [
+          "frames/map-gait/run/right/manar_run_e_01.png",
+          "frames/map-gait/run/right/manar_run_e_02.png",
+          "frames/map-gait/run/right/manar_run_e_03.png",
+          "frames/map-gait/run/right/manar_run_e_04.png",
+          "frames/map-gait/run/right/manar_run_e_05.png",
+          "frames/map-gait/run/right/manar_run_e_06.png",
+          "frames/map-gait/run/right/manar_run_e_07.png",
+          "frames/map-gait/run/right/manar_run_e_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      },
+      "down-right": {
+        "frames": [
+          "frames/map-gait/run/down-right/manar_run_se_01.png",
+          "frames/map-gait/run/down-right/manar_run_se_02.png",
+          "frames/map-gait/run/down-right/manar_run_se_03.png",
+          "frames/map-gait/run/down-right/manar_run_se_04.png",
+          "frames/map-gait/run/down-right/manar_run_se_05.png",
+          "frames/map-gait/run/down-right/manar_run_se_06.png",
+          "frames/map-gait/run/down-right/manar_run_se_07.png",
+          "frames/map-gait/run/down-right/manar_run_se_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      }
+    }
+  }
+}

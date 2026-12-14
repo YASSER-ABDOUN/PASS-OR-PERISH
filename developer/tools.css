@@ -1,0 +1,9 @@
+#editor { display: grid; gap: 9px; padding: 10px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 8px; }
+#editor small, header span, #coords { color: var(--muted); }
+#editor-warnings { color: var(--gold); }
+#properties input[type="number"] { width: 6em; }
+#properties { min-height: 36px; }
+#editor.testing #properties { pointer-events: none; opacity: .5; }
+canvas { height: max(500px, 67vh); }
+#telemetry { position: absolute; bottom: 10px; left: 10px; max-width: 75%; margin: 0; padding: 9px;
+  background: #101325ed; border: 1px solid var(--line); border-radius: 6px; white-space: pre-wrap; pointer-events: none; }

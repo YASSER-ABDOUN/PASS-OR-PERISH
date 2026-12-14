@@ -1,0 +1,133 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #14082b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Same shape as the artwork, so everything stays in place at any window size */
+.stage {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  /* Cover the whole window, cropping the edges of the artwork if needed */
+  width: max(100vw, 100dvh * 1672 / 941);
+  aspect-ratio: 1672 / 941;
+  background: url("assets/background.jpg") center / cover;
+  container-type: inline-size;
+  transition: opacity .5s, filter .5s;
+}
+.stage.leaving { opacity: 0; filter: brightness(2); }
+
+.logo {
+  position: absolute;
+  left: 29.8%;
+  top: 21.2%;
+  width: 40%;
+  pointer-events: none;
+}
+
+nav button.menu-button {
+  position: absolute;
+  left: 50.1%;
+  width: 17.6%;
+  aspect-ratio: 700 / 188;
+  translate: -50% 0;
+  font-size: 2cqw;
+  text-shadow: 0 .15cqw 0 #14082b;
+  --glow-radius: .9cqw;
+}
+#start { top: 60%; }
+#options { top: 71.5%; }
+#exit { top: 83%; }
+
+/* Tall screens: show the whole picture so the logo is not cut off */
+@media (max-aspect-ratio: 1/1) {
+  .stage { width: 100vw; }
+}
+
+#goodbye {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  background: #14082b;
+  color: #ead6b4;
+  font-size: 1.6rem;
+  text-align: center;
+  padding: 1rem;
+}
+#goodbye[hidden] { display: none; }
+#goodbye button {
+  padding: .5rem 1.5rem;
+  border: 2px solid #f0b878;
+  background: #240c3d;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+/* ---- Game frame: loads in the background so the music keeps playing ---- */
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #14082b;
+  opacity: 0;
+  pointer-events: none;
+}
+#game.ready { opacity: 1; pointer-events: auto; }
+
+body.in-game .stage { display: none; }
+
+@media (min-aspect-ratio: 16/9) {
+  .stage nav {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: 177.77dvh;
+    height: 100dvh;
+    container-type: inline-size;
+  }
+  .logo { width: 71dvh; left: 50%; translate: -50% 0; top: calc(50% - 29dvh); }
+}
+
+#settings {
+  width:min(390px,90vw);max-height:90dvh;margin:auto;
+  color:#ffe4b2;background:radial-gradient(ellipse at top,#462462,#19092c 82%);
+  border:2px solid #efaef6;border-radius:6px;
+  box-shadow:0 0 0 3px #38194d,0 0 0 5px #10061d,0 0 38px #b560e579;
+  font:600 19px Georgia,serif;scrollbar-width:thin;
+}
+#settings::backdrop {background:#0e0321b8;backdrop-filter:blur(4px)}
+#settings h2 {
+  padding:21px 0;text-align:center;font:700 34px Georgia,serif;text-shadow:0 2px 4px #140724;
+  background:linear-gradient(#17082b66,#160922ef),url("assets/background.jpg") center 45%/cover;
+  border-bottom:2px solid #e0ad7a;
+}
+#settings h2::before,#settings h2::after {content:"\2726";margin:0 15px;font-size:20px;color:#ffc4ef}
+#settings form {padding:22px 26px 16px;display:grid;gap:17px}
+#settings label,#settings dl {display:grid;grid-template-columns:1fr auto;gap:8px}
+#settings output {color:#ecc6ff;font-size:17px}
+#settings input {grid-column:1/-1;width:100%;accent-color:#ec9ef9;cursor:pointer}
+#settings details {border-block:1px solid #85539b;padding:12px 0}
+#settings summary {cursor:pointer}
+#settings dl {margin-top:12px;font:14px/1.35 system-ui;color:#f3deff}
+#settings dd {text-align:right;color:#ffdcaa}
+#settings button {
+  justify-self:center;width:min(216px,100%);height:50px;
+}
+#settings :focus-visible:not(.menu-button) {outline:2px solid #efb6ff;outline-offset:3px}

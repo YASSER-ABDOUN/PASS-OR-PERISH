@@ -1,0 +1,153 @@
+﻿#exam {
+  --edge:#87baff;--navy:#101851;
+  padding:0;margin:auto;border:0;max-width:none;max-height:none;
+  width:min(100vw,177.77778dvh);background:#090e32;color:#fff9ed;
+  font:normal 18px/1.24 "Lucida Console",Consolas,monospace;
+  container-type:inline-size;
+}
+#exam::backdrop{background:#06061a}
+.exam-stage {
+  position:relative;aspect-ratio:16/9;overflow:hidden;isolation:isolate;
+  background:linear-gradient(#12092442,#12092415),var(--arena) center/cover;
+  font-size:2.05cqw;
+}
+#exam .exam-portrait {
+  position:absolute;left:0;top:15%;width:40%;height:64.5%;
+  isolation:isolate;pointer-events:none;
+}
+#exam .exam-portrait::before {
+  content:"";position:absolute;inset:-24% -12% -8% -20%;z-index:-1;
+  background:radial-gradient(ellipse,#090824d9 8%,#10133899 45%,transparent 72%);
+}
+#exam .exam-figure {
+  position:absolute;aspect-ratio:1;
+  background:url("bosses/AL-KHAWARIZMI/fight.png") no-repeat;
+  background-size:400% 400%;image-rendering:pixelated;
+  filter:contrast(1.09) saturate(1.12) drop-shadow(0 3px 3px #090520) drop-shadow(0 0 5px var(--ink));
+  animation:exam-breathe 3s ease-in-out infinite;
+  transform-origin:50% 65%;
+}
+#exam[data-teacher="AKASHA"] .exam-figure {
+  background-image:url("bosses/AKASHA/The_Disciplinary_Chancellor_ULTIMATE/chancellor-fight.png");
+  background-size:300% 300%;scale:-1 1;
+}
+#exam[data-teacher="LINUS"] .exam-figure {
+  background-image:url("bosses/LINUS/fight.png");scale:-1 1;
+}
+#exam.speaking .exam-figure{animation:exam-talk .72s ease-in-out infinite}
+#exam[data-result=fail] .exam-figure{animation:exam-alert .38s ease-out forwards}
+#exam .exam-magic {position:absolute;inset:0;overflow:hidden}
+#exam .exam-magic i {
+  position:absolute;left:6%;bottom:12%;color:var(--ink);font:700 1.45cqw monospace;
+  text-shadow:0 0 4px #10112a,0 0 9px currentColor;
+  animation:exam-spark 4.8s linear infinite;
+  animation-delay:calc(var(--i)*-.82s);
+}
+#exam .exam-magic i:nth-child(even){left:auto;right:5%}
+#exam .exam-magic i:nth-child(3n){margin-inline:2%}
+#exam[data-teacher="AKASHA"] .exam-magic i {font-size:2.15cqw}
+#exam[data-mood="2"] .exam-magic i{animation-duration:3.3s}
+#exam[data-mood="3"] .exam-magic i{animation-duration:2s;color:#ffb66a}
+@keyframes exam-spark{
+  0%{opacity:0;transform:translateY(0)}
+  20%,65%{opacity:.85}
+  100%{opacity:0;transform:translateY(-24cqw)}
+}
+#exam :is(.exam-room,h3,.choices button,section,h2) {
+  border: .19cqw solid var(--edge);border-radius:.65cqw;
+  color:#fff;background:linear-gradient(120deg,#152264,#0f1449);
+  box-shadow:inset 0 0 0 .18cqw #3759c9,0 0 0 .19cqw #071746,0 .29cqw 0 #060d39;
+  text-shadow:0 .12cqw #080a26;
+}
+#exam .exam-room {position:absolute;left:1.35%;top:2%;min-width:28%;padding:.78cqw 1.4cqw;font-size:1.8cqw}
+#exam .exam-room::before{content:"\25B6";margin-right:.8em;color:var(--ink)}
+#exam small{font:inherit}
+#exam h3 {
+  position:absolute;left:40%;right:1.9%;top:23.4%;height:18.2%;
+  margin:0;padding:1.3cqw 2.5cqw;font:inherit;cursor:pointer;
+  display:block;align-content:center;
+}
+#exam.speaking h3::after {content:"";display:inline-block;width:.7em;height:.14em;background:#ffd888}
+#exam .choices {
+  position:absolute;inset:41.6% 3.4% 24.5% 43.6%;
+  display:grid;grid-auto-rows:1fr;gap:.43cqw;background:#263c92;
+}
+#exam .choices button {
+  font:inherit;text-align:left;display:flex;align-items:center;position:relative;
+  padding:0 1.8cqw;gap:1.4cqw;min-width:0;overflow-wrap:anywhere;
+}
+#exam.code .choices button{font-size:1.91cqw}
+#exam b {font-weight:normal;min-width:1.4em;color:#c8e3ff}
+#exam .choices button:is(:hover,:focus-visible):enabled,#exam .choices button[aria-pressed=true] {
+  outline:none;border-color:#ffe3a1;background:linear-gradient(100deg,#244598,#162670);
+  color:#ffedbe;
+}
+#exam .choices button:is(:focus,:hover):enabled::before{
+  content:"";position:absolute;left:-1.75cqw;width:1.4cqw;height:2.4cqw;background:#ffedb3;
+  clip-path:polygon(0 50%,100% 0,100% 100%);animation:exam-cursor .68s ease-in-out infinite alternate;
+}
+#exam .choices button[aria-pressed=true] b {color:#ffdc83;font-weight:bold}
+#exam section {
+  position:absolute;inset:79.5% 2.5% 2.3%;padding:1.8cqw 2.6cqw 1cqw;
+  display:flex;align-items:center;justify-content:space-between;gap:1.3cqw;
+}
+#exam h2 {
+  position:absolute;left:3.4%;top:-28%;padding:.52cqw 2cqw;
+  margin:0;min-width:13.7cqw;text-align:center;font:inherit;line-height:1.2;
+}
+#exam p {margin:0;font-size:1.8cqw}
+#exam footer {display:flex;gap:.7cqw;flex:none}
+#exam footer button {width:13cqw;height:4.1cqw;font-size:1.55cqw;--hover-scale:1.05}
+#exam .grade:empty,#exam[data-result] .instruction{display:none}
+#exam[data-result] button{opacity:.74}
+#exam[data-result] button[aria-pressed=true]{opacity:1}
+#exam[data-result=pass] .grade{color:#a8ffd2}
+#exam[data-result=fail] .grade{color:#ffb9c2}
+@keyframes exam-breathe {50%{transform:scale(1.008,1.016)}}
+@keyframes exam-talk {50%{transform:translateY(-.55%) scaleY(1.012)}}
+@keyframes exam-nod {50%{transform:rotate(2deg) scale(.99)}}
+@keyframes exam-alert {to{transform:scale(1.045)}}
+@keyframes exam-cursor {to{translate:-.35cqw}}
+@media(max-aspect-ratio:1/1){
+  #exam {max-height:100dvh}
+  #exam .exam-stage {aspect-ratio:auto;min-height:100dvh;display:flex;flex-direction:column;
+    padding:48vw 4vw 5vw;gap:12px;font-size:clamp(15px,4vw,20px)}
+  #exam .exam-portrait{top:8vw;left:15%;width:70%;height:40vw;overflow:hidden}
+
+  #exam .exam-room{font-size:14px;top:9px;padding:5px 10px}
+  #exam h3,#exam .choices,#exam section{position:relative;inset:auto;height:auto}
+  #exam h3 {min-height:6.5em;padding:12px}
+  #exam .choices {gap:6px;background:transparent}
+  #exam .choices button,#exam.code .choices button{font-size:inherit;padding:10px}
+  #exam section{margin-top:14px;flex-wrap:wrap;padding:24px 12px 12px}
+  #exam h2{top:-14px}
+  #exam p,#exam footer button{font-size:15px}
+  #exam footer button{width:min(46%,145px);height:44px}
+  #exam footer{width:100%;gap:6px;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){#exam *,#exam ::before,#exam ::after{animation:none!important}}
+
+#exam .mood {
+  position:absolute;top:4%;left:72%;width:9%;pointer-events:none;
+  filter:drop-shadow(0 1px 2px #18091d);
+}
+#exam .mood path {display:none}
+#exam[data-mood="1"] .sweat {display:block;animation:exam-sweat 1.5s infinite}
+#exam:is([data-mood="2"],[data-mood="3"]) .anger {display:block}
+#exam[data-mood="2"] .mood {animation:exam-pulse .45s infinite alternate}
+#exam[data-result=pass] .exam-figure {animation:exam-flinch .38s ease-out}
+#exam[data-mood="3"] .exam-figure {
+  animation:exam-flinch .32s 4,exam-fury 1s alternate infinite;
+  filter:drop-shadow(0 0 12px #ff563a);
+}
+@keyframes exam-fury {to{filter:drop-shadow(0 0 15px #ff302a) saturate(1.35) contrast(1.12)}}
+@keyframes exam-flinch {25%{translate:-1% .5%}55%{translate:1% -.5%}80%{translate:-.5%}}
+@keyframes exam-sweat {0%{opacity:0}20%,75%{opacity:1}100%{opacity:0;translate:0 30%}}
+@keyframes exam-pulse {to{scale:1.22}}
+
+#exam:not([data-mood]):not([data-teacher="AKASHA"]).speaking .exam-figure{
+  animation:exam-talk .72s ease-in-out infinite,exam-lecture 1.2s steps(3) infinite alternate;
+}
+@keyframes exam-lecture {to{background-position:100% 0}}
+#exam[data-teacher="AKASHA"] .mood {left:9%;top:1%}
+@media(prefers-reduced-motion:reduce){#exam .exam-magic{display:none}}

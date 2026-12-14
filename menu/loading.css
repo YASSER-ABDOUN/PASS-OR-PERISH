@@ -1,0 +1,51 @@
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background: #09041b;
+}
+
+/* Scale the artwork and the fire together. Keep the painted caption and camp in view. */
+.camp {
+  position: absolute;
+  width: max(100vw, 100dvh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  left: 30%;
+  top: 84%;
+  translate: -30% -84%;
+}
+.camp img, .camp canvas { position:absolute; inset:0; width:100%; height:100%; }
+.camp canvas { pointer-events:none; image-rendering:pixelated; }
+
+#loading-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#loading[hidden]{display:none}
+
+/* In a narrow window, center the fire and show the caption above the group. */
+@media (aspect-ratio < 5/4) {
+  .camp {
+    width: max(190vw, 100dvh * 16 / 9);
+    left: 50%;
+    translate: -66% -84%;
+  }
+  #loading-status {
+    inset: 22% 0 auto;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    overflow: visible;
+    text-align: center;
+    font: bold clamp(16px, 5vw, 32px)/1.2 monospace;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #fff;
+    text-shadow: 0 3px 0 #120b23, 0 0 8px #09041b;
+  }
+}

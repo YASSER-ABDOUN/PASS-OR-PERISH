@@ -1,0 +1,303 @@
+{
+  "name": "Mucha",
+  "frameWidth": 160,
+  "frameHeight": 160,
+  "directions": [
+    "down",
+    "down-left",
+    "left",
+    "up-left",
+    "up",
+    "up-right",
+    "right",
+    "down-right"
+  ],
+  "animations": {
+    "idle": {
+      "down": {
+        "frames": [
+          "frames/idle/down/abdesamed_idle_s_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      },
+      "down-left": {
+        "frames": [
+          "frames/idle/down-left/abdesamed_idle_sw_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      },
+      "left": {
+        "frames": [
+          "frames/idle/left/abdesamed_idle_w_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      },
+      "up-left": {
+        "frames": [
+          "frames/idle/up-left/abdesamed_idle_nw_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      },
+      "up": {
+        "frames": [
+          "frames/idle/up/abdesamed_idle_n_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      },
+      "up-right": {
+        "frames": [
+          "frames/idle/up-right/abdesamed_idle_ne_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      },
+      "right": {
+        "frames": [
+          "frames/idle/right/abdesamed_idle_e_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      },
+      "down-right": {
+        "frames": [
+          "frames/idle/down-right/abdesamed_idle_se_01.png"
+        ],
+        "frameDuration": 165,
+        "loop": true
+      }
+    },
+    "walk": {
+      "down": {
+        "frames": [
+          "frames/walk/down/abdesamed_walk_s_01.png",
+          "frames/walk/down/abdesamed_walk_s_02.png",
+          "frames/walk/down/abdesamed_walk_s_03.png",
+          "frames/walk/down/abdesamed_walk_s_04.png",
+          "frames/walk/down/abdesamed_walk_s_05.png",
+          "frames/walk/down/abdesamed_walk_s_06.png",
+          "frames/walk/down/abdesamed_walk_s_07.png",
+          "frames/walk/down/abdesamed_walk_s_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      },
+      "down-left": {
+        "frames": [
+          "frames/walk/down-left/abdesamed_walk_sw_01.png",
+          "frames/walk/down-left/abdesamed_walk_sw_02.png",
+          "frames/walk/down-left/abdesamed_walk_sw_03.png",
+          "frames/walk/down-left/abdesamed_walk_sw_04.png",
+          "frames/walk/down-left/abdesamed_walk_sw_05.png",
+          "frames/walk/down-left/abdesamed_walk_sw_06.png",
+          "frames/walk/down-left/abdesamed_walk_sw_07.png",
+          "frames/walk/down-left/abdesamed_walk_sw_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      },
+      "left": {
+        "frames": [
+          "frames/walk/left/abdesamed_walk_w_01.png",
+          "frames/walk/left/abdesamed_walk_w_02.png",
+          "frames/walk/left/abdesamed_walk_w_03.png",
+          "frames/walk/left/abdesamed_walk_w_04.png",
+          "frames/walk/left/abdesamed_walk_w_05.png",
+          "frames/walk/left/abdesamed_walk_w_06.png",
+          "frames/walk/left/abdesamed_walk_w_07.png",
+          "frames/walk/left/abdesamed_walk_w_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      },
+      "up-left": {
+        "frames": [
+          "frames/walk/up-left/abdesamed_walk_nw_01.png",
+          "frames/walk/up-left/abdesamed_walk_nw_02.png",
+          "frames/walk/up-left/abdesamed_walk_nw_03.png",
+          "frames/walk/up-left/abdesamed_walk_nw_04.png",
+          "frames/walk/up-left/abdesamed_walk_nw_05.png",
+          "frames/walk/up-left/abdesamed_walk_nw_06.png",
+          "frames/walk/up-left/abdesamed_walk_nw_07.png",
+          "frames/walk/up-left/abdesamed_walk_nw_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      },
+      "up": {
+        "frames": [
+          "frames/walk/up/abdesamed_walk_n_01.png",
+          "frames/walk/up/abdesamed_walk_n_02.png",
+          "frames/walk/up/abdesamed_walk_n_03.png",
+          "frames/walk/up/abdesamed_walk_n_04.png",
+          "frames/walk/up/abdesamed_walk_n_05.png",
+          "frames/walk/up/abdesamed_walk_n_06.png",
+          "frames/walk/up/abdesamed_walk_n_07.png",
+          "frames/walk/up/abdesamed_walk_n_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      },
+      "up-right": {
+        "frames": [
+          "frames/walk/up-right/abdesamed_walk_ne_01.png",
+          "frames/walk/up-right/abdesamed_walk_ne_02.png",
+          "frames/walk/up-right/abdesamed_walk_ne_03.png",
+          "frames/walk/up-right/abdesamed_walk_ne_04.png",
+          "frames/walk/up-right/abdesamed_walk_ne_05.png",
+          "frames/walk/up-right/abdesamed_walk_ne_06.png",
+          "frames/walk/up-right/abdesamed_walk_ne_07.png",
+          "frames/walk/up-right/abdesamed_walk_ne_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      },
+      "right": {
+        "frames": [
+          "frames/walk/right/abdesamed_walk_e_01.png",
+          "frames/walk/right/abdesamed_walk_e_02.png",
+          "frames/walk/right/abdesamed_walk_e_03.png",
+          "frames/walk/right/abdesamed_walk_e_04.png",
+          "frames/walk/right/abdesamed_walk_e_05.png",
+          "frames/walk/right/abdesamed_walk_e_06.png",
+          "frames/walk/right/abdesamed_walk_e_07.png",
+          "frames/walk/right/abdesamed_walk_e_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      },
+      "down-right": {
+        "frames": [
+          "frames/walk/down-right/abdesamed_walk_se_01.png",
+          "frames/walk/down-right/abdesamed_walk_se_02.png",
+          "frames/walk/down-right/abdesamed_walk_se_03.png",
+          "frames/walk/down-right/abdesamed_walk_se_04.png",
+          "frames/walk/down-right/abdesamed_walk_se_05.png",
+          "frames/walk/down-right/abdesamed_walk_se_06.png",
+          "frames/walk/down-right/abdesamed_walk_se_07.png",
+          "frames/walk/down-right/abdesamed_walk_se_08.png"
+        ],
+        "frameDuration": 90,
+        "loop": true
+      }
+    },
+    "run": {
+      "down": {
+        "frames": [
+          "frames/run/down/abdesamed_run_s_01.png",
+          "frames/run/down/abdesamed_run_s_02.png",
+          "frames/run/down/abdesamed_run_s_03.png",
+          "frames/run/down/abdesamed_run_s_04.png",
+          "frames/run/down/abdesamed_run_s_05.png",
+          "frames/run/down/abdesamed_run_s_06.png",
+          "frames/run/down/abdesamed_run_s_07.png",
+          "frames/run/down/abdesamed_run_s_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      },
+      "down-left": {
+        "frames": [
+          "frames/run/down-left/abdesamed_run_sw_01.png",
+          "frames/run/down-left/abdesamed_run_sw_02.png",
+          "frames/run/down-left/abdesamed_run_sw_03.png",
+          "frames/run/down-left/abdesamed_run_sw_04.png",
+          "frames/run/down-left/abdesamed_run_sw_05.png",
+          "frames/run/down-left/abdesamed_run_sw_06.png",
+          "frames/run/down-left/abdesamed_run_sw_07.png",
+          "frames/run/down-left/abdesamed_run_sw_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      },
+      "left": {
+        "frames": [
+          "frames/run/left/abdesamed_run_w_01.png",
+          "frames/run/left/abdesamed_run_w_02.png",
+          "frames/run/left/abdesamed_run_w_03.png",
+          "frames/run/left/abdesamed_run_w_04.png",
+          "frames/run/left/abdesamed_run_w_05.png",
+          "frames/run/left/abdesamed_run_w_06.png",
+          "frames/run/left/abdesamed_run_w_07.png",
+          "frames/run/left/abdesamed_run_w_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      },
+      "up-left": {
+        "frames": [
+          "frames/run/up-left/abdesamed_run_nw_01.png",
+          "frames/run/up-left/abdesamed_run_nw_02.png",
+          "frames/run/up-left/abdesamed_run_nw_03.png",
+          "frames/run/up-left/abdesamed_run_nw_04.png",
+          "frames/run/up-left/abdesamed_run_nw_05.png",
+          "frames/run/up-left/abdesamed_run_nw_06.png",
+          "frames/run/up-left/abdesamed_run_nw_07.png",
+          "frames/run/up-left/abdesamed_run_nw_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      },
+      "up": {
+        "frames": [
+          "frames/run/up/abdesamed_run_n_01.png",
+          "frames/run/up/abdesamed_run_n_02.png",
+          "frames/run/up/abdesamed_run_n_03.png",
+          "frames/run/up/abdesamed_run_n_04.png",
+          "frames/run/up/abdesamed_run_n_05.png",
+          "frames/run/up/abdesamed_run_n_06.png",
+          "frames/run/up/abdesamed_run_n_07.png",
+          "frames/run/up/abdesamed_run_n_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      },
+      "up-right": {
+        "frames": [
+          "frames/run/up-right/abdesamed_run_ne_01.png",
+          "frames/run/up-right/abdesamed_run_ne_02.png",
+          "frames/run/up-right/abdesamed_run_ne_03.png",
+          "frames/run/up-right/abdesamed_run_ne_04.png",
+          "frames/run/up-right/abdesamed_run_ne_05.png",
+          "frames/run/up-right/abdesamed_run_ne_06.png",
+          "frames/run/up-right/abdesamed_run_ne_07.png",
+          "frames/run/up-right/abdesamed_run_ne_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      },
+      "right": {
+        "frames": [
+          "frames/run/right/abdesamed_run_e_01.png",
+          "frames/run/right/abdesamed_run_e_02.png",
+          "frames/run/right/abdesamed_run_e_03.png",
+          "frames/run/right/abdesamed_run_e_04.png",
+          "frames/run/right/abdesamed_run_e_05.png",
+          "frames/run/right/abdesamed_run_e_06.png",
+          "frames/run/right/abdesamed_run_e_07.png",
+          "frames/run/right/abdesamed_run_e_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      },
+      "down-right": {
+        "frames": [
+          "frames/run/down-right/abdesamed_run_se_01.png",
+          "frames/run/down-right/abdesamed_run_se_02.png",
+          "frames/run/down-right/abdesamed_run_se_03.png",
+          "frames/run/down-right/abdesamed_run_se_04.png",
+          "frames/run/down-right/abdesamed_run_se_05.png",
+          "frames/run/down-right/abdesamed_run_se_06.png",
+          "frames/run/down-right/abdesamed_run_se_07.png",
+          "frames/run/down-right/abdesamed_run_se_08.png"
+        ],
+        "frameDuration": 65,
+        "loop": true
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+/* In-game settings share the start menu's illustrated header and controls. */
+#pause-menu:has(.options-book:not([hidden])) {
+  background:radial-gradient(ellipse at top,#462462,#19092c 82%);
+  color:#ffe4b2;border:2px solid #efaef6;border-radius:6px;
+  box-shadow:0 0 0 3px #38194d,0 0 0 5px #10061d,0 0 38px #b560e579;
+}
+.options-book {font:600 18px Georgia,serif}
+#options-title {
+  margin:0;padding:20px 0;text-align:center;font:700 34px Georgia,serif;
+  text-shadow:0 2px 4px #140724;border-bottom:2px solid #e0ad7a;
+  background:linear-gradient(#17082b66,#160922ef),url("menu/assets/background.jpg") center 45%/cover;
+}
+#options-title::before,#options-title::after{content:"\2726";margin:0 15px;font-size:20px;color:#ffc4ef}
+.options-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px;padding:22px 24px 14px}
+.options-body :is(label,details,#options-back){grid-column:1/-1}
+.options-body label,.options-body dl{display:grid;grid-template-columns:1fr auto;gap:8px}
+.options-body label:has(select){grid-template-columns:1fr minmax(120px,46%);align-items:center}
+.options-body output{color:#ecc6ff;font-size:17px}
+.options-body input{grid-column:1/-1;width:100%;margin:4px 0;accent-color:#ec9ef9;cursor:pointer}
+.options-body details{border-block:1px solid #85539b;padding:12px 0}
+.options-body summary{cursor:pointer}
+.options-body dl{margin:12px 0 0;font:14px/1.35 system-ui;color:#f3deff}
+.options-body dd{margin:0;text-align:right;color:#ffdcaa}
+.options-body button.menu-button{
+  width:100%;min-width:0;height:46px;font-size:clamp(14px,4vw,16px);
+  --hover-scale:1.05;--glow-radius:6px;
+}
+.options-body #options-back{
+  justify-self:center;width:min(216px,100%);height:54px;font-size:20px
+}
+.options-body summary::marker{color:#ffcc83}
+.options-body summary:is(:hover,:focus-visible){color:white;text-shadow:0 0 8px #b45cff}
+.options-body :focus-visible:not(button){outline:2px solid #efb6ff;outline-offset:3px}
+@media(max-width:380px){
+  .options-body{padding-inline:12px;gap:12px 4px;font-size:16px}
+}
+@media(max-height:500px){#options-title{padding:8px}.options-body{gap:8px;padding:12px 18px}}

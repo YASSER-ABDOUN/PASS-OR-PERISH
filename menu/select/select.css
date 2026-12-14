@@ -1,0 +1,63 @@
+.cs-screen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#1e0c32b0, #1e0c32b0), url("assets/background.jpg") center / cover;
+}
+/* 16:9 like the mockup; everything inside is positioned in % of it */
+.cs-box {
+  position: relative;
+  width: min(100vw, 100dvh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+}
+.cs-box > * { position: absolute; }
+.cs-box [hidden] { display: none; }
+.cs-box img { display: block; width: 100%; user-select: none; }
+.cs-box button { border: 0; background: none; cursor: pointer; }
+.cs-box .cs-title { left: 1.7%; top: 5.5%; width: 32.6%; }
+
+.cs-card { left: 4.5%; width: 27%; height: 13.6%; transition: scale .12s, filter .12s; }
+.cs-card-0 { top: 19.4%; }
+.cs-card-1 { top: 34.7%; }
+.cs-card-2 { top: 50%; }
+.cs-card-3 { top: 65.3%; }
+.cs-card img { height: 100%; object-fit: contain; }
+.cs-card-name {
+  position:absolute; left:45%; width:46%; top:33%; height:43%;
+  display:grid; place-items:center; color:#e1c7ff; background:#200c32;
+  font:600 2.2cqw/1 "Cormorant Garamond",Georgia,serif;
+}
+.cs-card:hover { filter: brightness(1.2); }
+.cs-card.selected { scale: 1.04; filter: drop-shadow(0 0 .8cqw #ff9be8); }
+.cs-card.selected::before,
+.cs-card.selected::after {
+  content: "";
+  position: absolute;
+  top: 34%;
+  width: 1.7cqw;
+  height: 2.6cqw;
+  background: #ffa8e4;
+}
+.cs-card.selected::before { left: -3.4cqw; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.cs-card.selected::after { right: -3.4cqw; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+
+.cs-box .cs-hero {
+  left: 45.5%;
+  bottom: .8%;
+  width: auto;
+  height: 49%;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.cs-panel { left: 61.5%; top: 10%; width: 34.6%; color: #e6ccff; font-family: "Cormorant Garamond", Georgia, serif; }
+.cs-name, .cs-story { position: absolute; background: #1e0c32; }
+.cs-name { margin:0; left: 14%; top: 2%; width: 45%; height:8.9%; display:flex; align-items:center; font-size: 2.6cqw; font-weight: 600; line-height: 1.2; }
+.cs-story { left: 3.5%; top: 75.5%; width: 93%; height: 19%; padding: .4cqw .8cqw; font-size: 1.15cqw; line-height: 1.3; }
+
+.cs-box .cs-confirm { left: 79.2%; top: 87.5%; width: 19%; }
+.cs-confirm:hover, .cs-confirm:focus-visible { filter: brightness(1.25) drop-shadow(0 0 .9cqw #b45cff); }
+.cs-box .cs-back { left: 2%; bottom: 3%; color: #e6ccff; font: 600 1.8cqw "Cormorant Garamond", Georgia, serif; }
+.cs-box button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

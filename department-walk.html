@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if (performance.getEntriesByType("navigation")[0]?.type === "reload") location.replace("menu/index.html");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="menu/loading.css">
+<title>Explore the Department</title>
+<link rel="stylesheet" href="department-walk.css">
+<link rel="stylesheet" href="department-book-options.css">
+<link rel="stylesheet" href="game-controls.css">
+<link rel="stylesheet" href="department-exams.css">
+<link rel="stylesheet" href="department-finale.css">
+<link rel="stylesheet" href="department-guard.css">
+<link rel="stylesheet" href="menu/buttons.css">
+</head>
+<body class="play-view">
+<main aria-label="Explore the Department">
+  <div class="scene arriving">
+    <canvas tabindex="0" aria-label="Playable department map"></canvas>
+
+      <output id="status" aria-live="polite">Loading maps and character…</output>
+      <div id="run-stats" aria-live="polite">
+        <span>HP <b id="stat-hp">100</b></span>
+        <span>EC <b id="stat-ec">0</b></span>
+        <span>LP <b id="stat-lp">0</b></span>
+      </div>
+      <span id="area" role="status" hidden></span>
+      <button id="guidance" hidden title="Reveal the route for five seconds">
+        <span class="compass" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="30" stroke="#f1bf76" stroke-width="1.5"/>
+          <circle cx="32" cy="32" r="26" stroke="#cd995c" stroke-width="3" stroke-dasharray="1 4.105"/>
+          <path fill="#aa7750" d="M32 3l3 9h-6zM32 61l3-9h-6zM3 32l9-3v6zM61 32l-9-3v6z"/>
+          <path stroke="#815873" d="M18 18l28 28m0-28L18 46"/>
+          <g class="needle">
+            <path fill="#a686ba" d="M10 32l22-5v10z"/>
+            <path fill="#654d8a" d="M10 32h22v5z"/>
+            <path fill="currentColor" d="M56 32l-25-7v14z"/>
+            <path fill="#fff" opacity=".6" d="M56 32l-25-7v7z"/>
+          </g>
+          <circle cx="32" cy="32" r="5" fill="#21132f" stroke="#ffd78f" stroke-width="2"/>
+          <circle cx="32" cy="32" r="2" fill="currentColor"/>
+        </svg></span>
+        
+      </button>
+    <div class="game-hud">
+      <div class="actions game-actions">
+        <button class="menu-button" id="map" aria-controls="overview" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Map <kbd>M</kbd></button>
+        <button class="menu-button" id="pause" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg>Pause <kbd>Esc</kbd></button>
+      </div>
+      <aside id="overview" aria-label="Current map" hidden>
+        <div class="overview-header"><strong id="overview-title"></strong><span><span id="map-character">CORAZON</span> <i></i></span></div>
+        <div class="map-preview">
+          <canvas id="overview-image" aria-hidden="true"></canvas>
+          <div id="map-stairs"></div>
+          <i id="goal-pin" hidden></i><i id="map-player"></i>
+        </div>
+        <span class="quest-copy"><small></small><strong aria-live="polite"></strong><span class="route-hint"></span></span>
+      </aside>
+    </div>
+    <button class="menu-button" id="prompt" hidden><kbd>E</kbd><span id="prompt-label"></span></button>
+    <article id="inspection" aria-live="polite" hidden>
+      <div class="inspection-header">
+        <h2 id="inspection-title"></h2>
+        <button id="close-inspection" type="button" aria-label="Close inspection">×</button>
+      </div>
+      <p id="inspection-detail"></p>
+    </article>
+    <div id="floor-fade" aria-hidden="true"></div>
+  </div>
+  <dialog id="pause-menu" aria-label="Pause menu" tabindex="-1">
+  <div class="pause-screen">
+    <div class="pause-banner">
+      <h2 id="pause-title">Paused</h2>
+      <span id="pause-context"></span>
+    </div>
+    <div class="pause-options">
+      <button class="menu-button" id="resume" autofocus>Resume</button>
+      <button class="menu-button" id="book-options">Options</button>
+      <button class="menu-button" id="restart">Restart at entrance</button>
+    </div>
+  </div>
+    <section class="options-book" hidden aria-labelledby="options-title">
+      <h2 id="options-title">Options</h2>
+      <div class="options-body">
+        <label class="volume-control">Game volume
+          <output id="book-sfx-value" for="book-sfx">100%</output>
+          <input id="book-sfx" type="range" min="0" max="100" value="100">
+        </label>
+      <button class="menu-button" id="sound" aria-pressed="true">Sound on</button>
+      <button class="menu-button" id="fullscreen">Fullscreen</button>
+      <label>Camera zoom <select id="zoom">
+        <option value=".75">75%</option><option value="1" selected>100%</option>
+        <option value="1.5">150%</option><option value="2">200%</option>
+      </select></label>
+
+        <label class="keyboard-setting">Keyboard
+          <select id="keyboard-layout">
+            <option value="auto">Auto</option>
+            <option>QWERTY</option>
+            <option>AZERTY</option>
+          </select>
+        </label>
+        <details id="controls">
+          <summary>Controls</summary>
+          <dl>
+            <dt>Move</dt><dd><span data-key="move"></span> / Arrows</dd>
+            <dt>Run</dt><dd>Shift</dd>
+            <dt>Interact</dt><dd>E</dd>
+            <dt>Show trail</dt><dd><span data-key="skill"></span> / R</dd>
+            <dt>Map</dt><dd>M</dd>
+            <dt>Attack / Jump</dt><dd>Space / <span data-key="jump"></span></dd>
+            <dt>Magic</dt><dd><span data-key="skill"></span> / E</dd>
+            <dt>Exam answers</dt><dd>A / B / C / D</dd>
+            <dt>Pause</dt><dd>Esc</dd>
+          </dl>
+        </details>
+        <button class="menu-button" id="options-back">Back</button>
+      </div>
+    </section>
+  </dialog>
+</main>
+<script src="menu/campfire.js"></script>
+<script>if(window===parent)campScreen.show()</script>
+<script type="module" src="department-walk.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Department geometry tools</title>
+<link rel="stylesheet" href="../department-walk.css">
+<link rel="stylesheet" href="./tools.css">
+<main>
+  <header><h1>Department geometry tools</h1><span>Developer workspace</span></header>
+  <section id="editor" hidden>
+    <div class="actions">
+      <label>Scene <select id="edit-floor"></select></label>
+      <label>Layer <select id="layer"></select></label>
+      <label>Shape <select id="shape-type">
+        <option value="polygon">Polygon</option><option value="rectangle">Rectangle</option><option value="circle">Circle</option>
+      </select></label>
+      <label>Object ID <select id="object"></select></label>
+    </div>
+    <div class="actions">
+      <button id="draw" aria-pressed="false">Draw</button><button id="finish">Finish</button>
+      <button id="remove">Delete</button><button id="duplicate">Duplicate</button>
+      <button id="undo">Undo</button><button id="redo">Redo</button><button id="fit">Fit map</button>
+      <button id="test-movement" aria-pressed="false">Test movement</button>
+      <button id="save">Save browser draft</button><button id="restore">Restore browser draft</button>
+      <button id="export">Export JSON</button><button id="export-mask" disabled>Export mask</button>
+      <button id="import">Import JSON</button><input id="import-file" type="file" accept="application/json,.json" hidden>
+    </div>
+    <div class="actions" id="layer-visibility" aria-label="Visible layers"></div>
+    <div class="actions" id="properties" hidden>
+      <label>Label <input id="label"></label>
+      <label id="depth-field">Depth <input type="number" id="depth"></label>
+      <label id="depth-end-field">Right depth <input type="number" id="depth-end"></label>
+      <label id="depth-path-field">Depth curve <input id="depth-path" placeholder="[[x,y],[x,y]]"></label>
+      <label id="radius-field">Radius <input type="number" id="radius"></label>
+      <label id="light-field">Light <select id="light-kind"><option value="flame">Flame</option><option value="screen">Monitor</option></select></label>
+      <label id="destination-field">Destination <select id="destination"></select></label>
+      <label id="spawn-field">Landing <select id="spawn"></select></label>
+      <label id="facing-field">Facing <select id="facing"></select></label>
+      <label id="cooldown-field">Cooldown (s) <input type="number" id="cooldown" step=".05" min="0" max="10"></label>
+      <label id="door-mode-field">Door mode <select id="door-mode"><option value="passage">Passage</option><option value="sealed">Sealed</option><option value="hinged">Hinged</option></select></label>
+      <label id="blocker-field">Blocker <select id="blocker"></select></label>
+      <label id="locked-field">Locked <input type="checkbox" id="locked"></label>
+      <label id="detail-field">Inspection <textarea id="detail" rows="2"></textarea></label>
+    </div>
+    <small>Click to draw vertices. Enter finishes a polygon. Drag vertices to edit or drag inside to move. Scroll to zoom and right-drag to pan. Select a spawn to start a movement test there. F3 toggles the test overlay.</small>
+    <output id="coords"></output>
+    <output id="editor-warnings" role="status"></output>
+  </section>
+  <div class="scene">
+    <canvas tabindex="0" aria-label="Department geometry and live preview"></canvas>
+    <output id="status" class="location" aria-live="polite">Loading developer maps…</output>
+    <pre id="telemetry" hidden></pre>
+  </div>
+</main>
+<script type="module" src="./tools.js"></script>
+</html>

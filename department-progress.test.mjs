@@ -1,0 +1,43 @@
+﻿import test from "node:test";
+import assert from "node:assert/strict";
+import {newRun,reward,miss,resolveFight} from "./department-progress.js";
+test("A miss spends one EC and combat does not refill it",()=>{
+ const s=newRun();
+ assert.equal(miss(s),false);
+ reward(s,"ec");
+ assert.equal(miss(s),true);
+ assert.equal(s.ec,0);
+ assert.equal(miss(s),false);
+ resolveFight(s,"retreat",58);
+ assert.deepEqual(s,{hp:58,ec:0,lp:0});
+ resolveFight(s,"victory",39);
+ assert.deepEqual(s,{hp:39,ec:0,lp:0});
+ reward(s,"hp");
+ assert.equal(s.hp,69);
+ s.hp=91;
+ reward(s,"hp");
+ assert.equal(s.hp,100);
+});
+test("Victory preserves saved EC and only choosing EC adds one",()=>{
+ const s=newRun();
+ reward(s,"ec");
+ reward(s,"ec");
+ resolveFight(s,"victory",42);
+ assert.equal(s.ec,2);
+ reward(s,"hp");
+ assert.equal(s.ec,2);
+ reward(s,"lp");
+ assert.equal(s.ec,2);
+ reward(s,"ec");
+ assert.equal(s.ec,3);
+});
+test("one life per death and reset only on last life",()=>{
+ const s=newRun();
+ reward(s,"lp");
+ miss(s);
+ assert.equal(resolveFight(s,"defeat",0),"respawn");
+ assert.deepEqual(s,{hp:100,lp:0,ec:0});
+ assert.equal(resolveFight(s,"defeat",0),"restart");
+ assert.equal(s.lp,0);
+ assert.deepEqual(newRun(),{hp:100,lp:0,ec:0});
+});

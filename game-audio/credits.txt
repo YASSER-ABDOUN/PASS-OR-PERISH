@@ -1,0 +1,13 @@
+CC0 - https://creativecommons.org/publicdomain/zero/1.0/
+campus.ogg  https://opengameart.org/content/peacefull-ville
+hall.ogg  https://opengameart.org/content/calm-track
+linus.mp3  https://opengameart.org/content/midi-battle-theme
+
+algorithms.ogg  https://opengameart.org/content/fast-fight-battle-music
+spell.ogg  https://opengameart.org/content/magic-spell-sfx
+bloom.ogg  https://opengameart.org/content/magic-spell-sfx
+ice.ogg  https://opengameart.org/content/magic-spell-sfx
+heal.ogg  https://opengameart.org/content/spell-sounds
+warp.ogg  https://opengameart.org/content/spell-sounds
+shock.ogg  https://opengameart.org/content/spell-sounds
+akasha.ogg (excerpt)  https://opengameart.org/content/the-final-battle

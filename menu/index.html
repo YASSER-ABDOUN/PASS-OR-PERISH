@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pass or Perish</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="buttons.css">
+  <link rel="stylesheet" href="../game-controls.css">
+  <link rel="stylesheet" href="select/select.css">
+  <link rel="stylesheet" href="loading.css">
+</head>
+<body>
+  <main class="stage">
+    <h1><img class="logo" src="assets/logo.png" alt="Pass or Perish"></h1>
+    <nav aria-label="Main menu">
+      <button id="start" type="button" class="menu-button">Start</button>
+      <button id="options" aria-haspopup="dialog" aria-controls="settings" type="button" class="menu-button">Options</button>
+      <button id="exit" type="button" class="menu-button">Exit</button>
+    </nav>
+  </main>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <h2 id="settings-title">Options</h2>
+    <form method="dialog">
+      <label>Menu music <output for="menu-volume"></output>
+        <input type="range" id="menu-volume" value="50" min="0" max="100">
+      </label>
+      <label>Game volume <output for="game-volume"></output>
+        <input type="range" id="game-volume" value="100" min="0" max="100">
+      </label>
+      <label class="keyboard-setting">Keyboard
+        <select id="keyboard-layout">
+          <option value="auto">Auto</option>
+          <option>QWERTY</option>
+          <option>AZERTY</option>
+        </select>
+      </label>
+      <details>
+        <summary>Controls</summary>
+        <dl>
+          <dt>Move</dt><dd><span data-key="move"></span> / Arrows</dd>
+          <dt>Run</dt><dd>Shift</dd>
+          <dt>Interact</dt><dd>E</dd>
+          <dt>Show trail</dt><dd><span data-key="skill"></span> / R</dd>
+          <dt>Map / Pause</dt><dd>M / Esc</dd>
+          <dt>Attack / Jump</dt><dd>Space / <span data-key="jump"></span></dd>
+          <dt>Magic</dt><dd><span data-key="skill"></span> / E</dd>
+          <dt>Exam answers</dt><dd>A / B / C / D</dd>
+        </dl>
+      </details>
+      <button type="submit" class="menu-button">Back</button>
+    </form>
+  </dialog>
+  <div id="goodbye" hidden>
+    <p>Thanks for playing. You can close this tab now.</p>
+    <button id="back" type="button">Back to menu</button>
+  </div>
+  <script src="select/select.js"></script>
+  <script src="campfire.js"></script>
+  <script type="module" src="menu.js"></script>
+  <script src="breeze.js"></script>
+</body>
+</html>
