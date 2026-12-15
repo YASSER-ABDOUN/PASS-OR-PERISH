@@ -275,14 +275,18 @@ kbd { display: inline-block; padding: 1px 5px; border: 1px solid var(--line); bo
     pointer-events:none;z-index:20;user-select:none;-webkit-user-select:none;
   }
   .scene.arriving #touch-controls{visibility:hidden;opacity:0}
-  .touch-dpad{
-    display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);
-    gap:4px;pointer-events:auto;
+  #touch-joystick{
+    pointer-events:auto;width:116px;height:116px;position:relative;touch-action:none;
   }
-  .touch-up{grid-area:1/2}
-  .touch-left{grid-area:2/1}
-  .touch-right{grid-area:2/3}
-  .touch-down{grid-area:3/2}
+  .joy-base{
+    position:absolute;inset:0;border-radius:50%;border:2px solid #d79bf690;
+    background:#1c0c32b0;box-shadow:0 4px 16px #06020e88;display:grid;place-items:center;
+  }
+  .joy-ball{
+    width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#7cf6ff,#136894);
+    border:2px solid #fff;box-shadow:0 3px 10px #0008;position:absolute;
+    transform:translate(0px,0px);transition:transform .04s linear;
+  }
   .touch-actions{display:flex;gap:8px;align-items:flex-end;pointer-events:auto}
   #touch-controls button{
     display:grid;place-items:center;padding:0;min-width:44px;min-height:44px;

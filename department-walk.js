@@ -620,19 +620,73 @@ async function main() {
     if (key === "e" && !event.repeat) interact();
   });
   window.addEventListener("keyup", event => keys.delete(keyName(event)));
-  const clearTouch=()=>document.querySelectorAll("#touch-controls button.active").forEach(b=>b.classList.remove("active"));
-  document.querySelectorAll("#touch-controls [data-hold]").forEach(btn=>{
-    const key=btn.dataset.hold;
-    const release=()=> {keys.delete(key);btn.classList.remove("active");};
-    btn.addEventListener("pointerdown",e=>{
-      e.preventDefault();beginSound();
+  const joystick = document.getElementById("touch-joystick");
+  const joyBall = joystick?.querySelector(".joy-ball");
+  if(joystick && joyBall){
+    let joyId = null;
+    const rect = () => joystick.getBoundingClientRect();
+    joystick.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      beginSound();
       if(talking||fighting||transition||pause.open)return;
-      btn.setPointerCapture?.(e.pointerId);
-      keys.add(key);btn.classList.add("active");
+      joyId = e.pointerId;
+      joystick.setPointerCapture(joyId);
+      handleJoy(e);
     });
-    btn.addEventListener("pointerup",release);
-    btn.addEventListener("pointercancel",release);
-  });
+    joystick.addEventListener("pointermove", e => {
+      if(e.pointerId !== joyId) return;
+      handleJoy(e);
+    });
+    const releaseJoy = e => {
+      if(e && e.pointerId !== joyId) return;
+      joyId = null;
+      keys.delete("arrowleft");
+      keys.delete("arrowright");
+      keys.delete("arrowup");
+      keys.delete("arrowdown");
+      keys.delete("w"); keys.delete("a"); keys.delete("s"); keys.delete("d");
+      joyBall.style.transform = "translate(0px,0px)";
+    };
+    joystick.addEventListener("pointerup", releaseJoy);
+    joystick.addEventListener("pointercancel", releaseJoy);
+
+    function handleJoy(e){
+      const r = rect();
+      const cx = r.left + r.width/2;
+      const cy = r.top + r.height/2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      const maxR = 36;
+      const ang = Math.atan2(dy, dx);
+      const clampedDist = Math.min(maxR, dist);
+      const jx = Math.cos(ang) * clampedDist;
+      const jy = Math.sin(ang) * clampedDist;
+      joyBall.style.transform = `translate(${jx}px, ${jy}px)`;
+
+      if(dx < -10){
+        keys.add("arrowleft");
+        keys.delete("arrowright");
+      } else if(dx > 10){
+        keys.add("arrowright");
+        keys.delete("arrowleft");
+      } else {
+        keys.delete("arrowleft");
+        keys.delete("arrowright");
+      }
+
+      if(dy < -10){
+        keys.add("arrowup");
+        keys.delete("arrowdown");
+      } else if(dy > 10){
+        keys.add("arrowdown");
+        keys.delete("arrowup");
+      } else {
+        keys.add("arrowup");
+        keys.delete("arrowdown");
+      }
+    }
+  }
   document.querySelectorAll("#touch-controls [data-tap]").forEach(btn=>{
     btn.addEventListener("pointerdown",e=>{
       e.preventDefault();beginSound();
