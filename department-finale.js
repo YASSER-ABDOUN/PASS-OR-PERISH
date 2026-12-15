@@ -41,15 +41,15 @@ function ceremony(c,t,art,hero,friends,crowd,teachers,legend){
     applaud(c,beat,sleeves[i],legend?"#ffe083":"#eeb66c",i===2?"#d39491":"#f3b087",i===2?15:12);
     c.restore();
   }
-  for(let i=0;i<12;i++){
+  if(crowd.length)for(let i=0;i<12;i++){
     const side=i%2?1:-1,row=i>>1;
     const x=640+side*(294+row*54),y=646+row*13;
     const k=1.04+row*.059;
     const bounce=Math.max(0,Math.sin(t*6+i))*4;
     c.fillStyle="#1b0b3088";c.beginPath();c.ellipse(x,y,20*k,5*k,0,0,Math.PI*2);c.fill();
-    const s=crowd[i];
-    s.spritePack.draw(c,{...s,x,y:y-bounce,scale:k,speed:0,reading:false,
-      direction:"down",cheering:true,clock:t+i*.27});
+    const s=crowd[i%crowd.length];
+    s.spritePack.draw(c,{...s,id:s.id+i,x,y:y-bounce,scale:k,speed:0,reading:false,
+      direction:"down",cheering:true,scared:false,panicked:false,startle:0,clock:t+i*.27});
   }
   if(join>0)friends.forEach((pack,i)=>{
     const dest=[-214,-78,211][i],sign=Math.sign(dest);
@@ -71,9 +71,13 @@ function ceremony(c,t,art,hero,friends,crowd,teachers,legend){
   c.restore();
 }
 
-export async function finale({bosses,crowd,hero,name,pack}){
+export async function finale({bosses,crowd,hero,name,pack,summary=null}){
   const legend=endingFor(bosses)==="legend";
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const formatTime=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+  const summaryHtml=summary
+    ?`<p class="run-summary">Time ${formatTime(summary.elapsedSec)} &nbsp;&middot;&nbsp; Fights ${summary.fights} &nbsp;&middot;&nbsp; Dodges ${summary.dodges}</p>`
+    :"";
   const art=new Image();
   art.src="menu/assets/background.jpg";
   const companions=Promise.allSettled(["abdesamed-new","manar","yasser","anaghim"].filter(id=>id!==hero).map(loadDepartmentCharacter));
@@ -97,6 +101,7 @@ export async function finale({bosses,crowd,hero,name,pack}){
       <img alt="Pass or Perish" src="menu/assets/logo.png">
       <h2>YOU CHOSE TO PASS.</h2>
       <small>${legend?"Legendary Student  /  Perfect Run":"Semester Validated"}</small>
+      ${summaryHtml}
       <button class="again">Play Again</button>
       <button class="home">Main Menu</button>
       <button class="thanks">Credits</button>
@@ -110,10 +115,12 @@ export async function finale({bosses,crowd,hero,name,pack}){
         <li>MANSOURI MANAR</li>
         <li>LABOUB ANAGHIM</li>
       </ul>
-      <small>Class of UHBC</small>
+      <small>CHARACTERS</small>
       <p>CORAZON &nbsp; ASTRAEA &nbsp; AZEAL &nbsp; MEL</p>
-      <small>Faculty</small>
+      <small>Cursed Bosses</small>
       <p>LINUS &nbsp; AL-KHAWARIZMI &nbsp; AKASHA</p>
+      <small class="npc-credit-label">NPC</small>
+      <p class="npc-credit">KEMMAD ABDERRAHMEN</p>
       <small>Music &amp; sound</small>
       <p>Sea of Sorrow &middot; Graduation<br>OpenGameArt contributors (CC0)</p>
       <p>Thank you for playing!</p>

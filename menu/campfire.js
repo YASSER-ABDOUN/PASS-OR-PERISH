@@ -1,4 +1,4 @@
-﻿// Loading artwork is 1280 x 720. Draw the effects in the same coordinate space.
+// Loading artwork is 1280 x 720. Draw the effects in the same coordinate space.
 function animateCampfire(container) {
   const canvas=container.querySelector("canvas");
   const c=canvas.getContext("2d");

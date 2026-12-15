@@ -1,4 +1,4 @@
-﻿import test from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 import {newRun,reward,miss,resolveFight} from "./department-progress.js";
 test("A miss spends one EC and combat does not refill it",()=>{

@@ -1,4 +1,4 @@
-﻿let level=1, enabled=true, track="", music, gain=0, target=.23, fading;
+let level=1, enabled=true, track="", music, gain=0, target=.23, fading;
 let loading=false;
 const effects=new Map();
 function file(name){
@@ -48,7 +48,20 @@ export function song(name,amount=.23){
   target=amount;
   if(!name){
     for(const a of effects.values())a.pause();
-    music?.pause();
+    if(!music || music.paused || gain<=.01 || !enabled || !level){
+      music?.pause();
+      return;
+    }
+    const fadingOut=music;
+    fading=setInterval(()=>{
+      gain=Math.max(0,gain-.035);
+      fadingOut.volume=gain*level;
+      if(gain<=.002){
+        clearInterval(fading);
+        fading=null;
+        if(!track)fadingOut.pause();
+      }
+    },25);
     return;
   }
   if(music?.dataset.track!==name){

@@ -1,4 +1,4 @@
-﻿// Each row faces south, southeast, east, northeast or north.
+// Each row faces south, southeast, east, northeast or north.
 // Anchor the hips horizontally and the contact plane vertically, including airborne poses.
 const rows={down:0,down_right:1,right:2,up_right:3,up:4};
 const walk={

@@ -1,23 +1,73 @@
 import {strideIncrement} from "./department-movement.js";
 import {canStand,canReach} from "./department-geometry.js";
 
-// Two coordinates mark a reading spot. Four mark the ends of a patrol.
+// Two coordinates mark a hiding spot in a room/corner. Four mark an anxious room patrol.
 export const locations=[
-  [[370,890,610,890],[530,1100,885,1100],[690,310,690,705],
-   [1200,840,1200,1090],[1330,890,1550,890],[1920,890,2310,890],[2090,1150,2460,1150],
-   [458,308],[945,362],[442,615],[965,615],[1470,785],[2070,785],[1770,1100]],
-  [[385,940,385,1040],[720,510,720,716],[1190,840,1190,1110],
-   [1330,940,1740,940],[1970,940,2390,940],[1490,1150,1790,1150],[2010,785,2290,785],
-   [425,308],[545,362],[950,308],[505,615],[880,615],[1620,785],[2380,1100]],
-  [[330,940,330,1015],[628,362,856,362],[475,545,738,545],
-   [1195,785,1430,785],[1430,990,1710,990],[1960,940,2320,940],[2050,785,2330,785],
-   [845,256],[850,545],[452,840],[1210,1100],[1690,785],[2035,1040],[2440,990]],
-  // Keep the guide, entrance steps and spawn clear.
-  [[883,614,883,725],[708,789,803,789],[948,790,1120,790],
-   [1058,569,1264,569],[1158,606,1158,736],[873,337,873,480],
-   [619,308,809,308],[1260,306,1375,306],[1158,118,1158,218],
-   [987,663],[425,637],[1037,736]]
+  // Ground floor (LINUS at 1700, 898): hidden in North/South computer labs & classrooms, zero in hallways or clipping covers.
+  [[1475,732],[1810,789],[1475,1165],[2275,1165],[900,648],
+   [1500,1051,1830,1051]],
+  // First floor (AL-KHAWARIZMI at 704, 389): hidden in classrooms beside boss & East lab, zero in hallways or clipping covers.
+  [[365,228],[949,348],[351,522],[955,630],[1856,1162],
+   [1410,771,1710,771]],
+  // Second floor (AKASHA at 492, 312): hidden in Upper Library, reading room & office without clipping shelves/tables.
+  [[622,212],[855,580],[475,585],[1145,759],[1309,1154],
+   [1145,813,1445,813]],
+  // Campus outdoors: keep the guide, entrance steps and spawn clear; patrol routes pass near the cursed department.
+  [[883,614,883,740],[1058,569,1310,569],[1158,590,1158,750],
+   [873,310,873,490],[619,308,809,308],[425,637]]
 ];
+
+// Bounding box of the Department building and entrance steps on the main campus map.
+const DEPARTMENT_ZONE={minX:916,maxX:1170,minY:450,maxY:560};
+const PANIC_ENTER=85;
+const STARTLE_TIME=.28;
+
+const FLOOR_WHISPERS=[
+  [
+    "Shh... Don't let LINUS hear you... he breaks anyone who fails!",
+    "Stay low... I froze the second I felt LINUS down the hall...",
+    "Watch his logic... one mistake and you're trapped here!"
+  ],
+  [
+    "Keep quiet... AL-KHAWARIZMI counts every breath in this hall...",
+    "Don't walk near the stairs... his equations are watching us!",
+    "My legs won't stop shaking... please break his curse!"
+  ],
+  [
+    "AKASHA's gaze freezes the whole library... don't rush in!",
+    "I can feel the Chancellor watching from the shadows...",
+    "Pass her trial... otherwise none of us will ever leave!"
+  ]
+];
+const REMAINING_WHISPERS=[
+  "He's down... but the department is still trembling from the other curses!",
+  "One curse broke, yet the hallways still feel haunted..."
+];
+
+export const AMBIENT_THOUGHTS=[
+  "I just want to go home...",
+  "Why is everyone disappearing?",
+  "I shouldn't have come here...",
+  "What if I'm next?",
+  "I can't remember my own name...",
+  "They're watching us...",
+  "Please... let this be a nightmare."
+];
+export const OUTDOOR_THOUGHTS=[
+  "I hope nothing happens today...",
+  "Something feels wrong around here...",
+  "I should stay away from that building...",
+  "Why do I feel like something is watching me?"
+];
+const THOUGHT_DISPLAY_SECONDS=3;
+const THOUGHT_WAIT_MIN=2;
+const THOUGHT_WAIT_MAX=4;
+
+export function deptDistance(x,y){
+  const dx=Math.max(DEPARTMENT_ZONE.minX-x,0,x-DEPARTMENT_ZONE.maxX);
+  const dy=Math.max(DEPARTMENT_ZONE.minY-y,0,y-DEPARTMENT_ZONE.maxY);
+  return Math.hypot(dx,dy);
+}
 
 // Sprite coordinates in the four 672px columns of npc.jpeg.
 const frames=new Map();
@@ -145,12 +195,18 @@ export function applaud(c,t,sleeve,trim,skin="#ffbf92",elbow=12){
  }
  c.restore();
 }
-function drawStudent(c,{x,y,scale,id,clock,stride,speed,reading,direction,cheering}){
- if(cheering){speed=0;reading=false;direction="down"}
+function drawStudent(c,{x,y,scale,id,clock,stride,speed,reading,direction,cheering,scared,panicked,crouching,freezeTimer=0,bossAlive=false,startle=0}){
+ if(cheering){speed=0;reading=false;scared=false;panicked=false;crouching=false;freezeTimer=0;startle=0;direction="down"}
  const skin="#efb48d";
  const pose=speed>2?Math.floor(stride/2)%4:0;
+ const startleLift=startle>0?Math.sin((startle/STARTLE_TIME)*Math.PI)*7*scale:0;
+ const tense=crouching || freezeTimer>0;
+ const shiverX=scared
+   ?(panicked?Math.sin(clock*46+id)*.85:tense?Math.sin(clock*44+id)*1.4:reading?Math.sin(clock*36+id)*1.15:Math.sin(clock*26+id)*.55)*scale
+   :0;
  c.save();
- c.translate(x,y);
+ c.translate(x+shiverX,y-startleLift+(crouching?3*scale:0));
+ if(crouching)c.scale(1.02,.91);
  c.imageSmoothingEnabled=false;
  const w=Math.round(scale*50),h=Math.round(scale*78);
  c.drawImage(frames.get(direction+(id%outfits.length))[pose],-Math.round(w/2),-h,w,h);
@@ -165,7 +221,7 @@ function drawStudent(c,{x,y,scale,id,clock,stride,speed,reading,direction,cheeri
  }
  c.scale(scale*2,scale*2);
  const r=(a,b,w,h,color)=>{c.fillStyle=color;c.fillRect(a,b,w,h)};
- if(reading){
+ if(reading && !scared){
    const cover=id%2?"#ab4936":"#317278";
    r(-9,-16,18,7,ink);r(-8,-15,16,6,cover);
    for(const a of [-7,1]){
@@ -185,25 +241,276 @@ function drawStudent(c,{x,y,scale,id,clock,stride,speed,reading,direction,cheeri
      r(a-.85,-11.75,1.65,.25,"#bf7959");
    }
  }
+ if(scared){
+   if(direction==="down"){
+     // Wide frightened eyes aligned to the sprite's glasses when crouching or frozen in terror.
+     if(tense){
+       const lookShift=Math.sin(clock*3.4+id)>.35?.3:Math.sin(clock*3.4+id)<-.35?-.3:0;
+       for(const ex of [-3.3,1.6]){
+         r(ex,-30.5,1.7,2.0,"#fff8f0");
+         r(ex+.45+lookShift,-29.9,.85,1.0,"#1d152a");
+       }
+     }
+     // Worried trembling mouth and raised defensive hands when cowering or panicked.
+     const mouthOpen=tense || panicked || startle>0 || (reading && Math.sin(clock*10+id)>-.2);
+     r(-1.3,-26.4,2.6,mouthOpen?1.5:.9,"#3a1929");
+     if(mouthOpen)r(-.75,-26.0,1.5,.75,"#9c3f58");
+     if(tense || reading || panicked || startle>0){
+       const jy=Math.sin(clock*34+id)*.35;
+       const handY=crouching?-22.8:-20.6;
+       for(const sign of [-1,1]){
+         const hx=sign*(crouching?3.6:4.2);
+         r(hx-1.15,handY+jy,2.3,2.5,"#5b312a");
+         r(hx-.85,handY+.3+jy,1.7,1.9,skin);
+       }
+     }
+   }else if((direction==="left" || direction==="right") && (tense || reading || panicked || startle>0)){
+     const jy=Math.sin(clock*34+id)*.35;
+     const dirSign=direction==="right"?1:-1;
+     const hx=dirSign*(crouching?4.1:4.6);
+     const handY=crouching?-22.6:-20.4;
+     r(hx-1.15,handY+jy,2.3,2.5,"#5b312a");
+     r(hx-.85,handY+.3+jy,1.7,1.9,skin);
+   }
+   // Animated pixel sweat drop beside the head.
+   const sweatPhase=(clock*(panicked||tense?2.2:1.25)+id*.37)%1.6;
+   if(sweatPhase<1 || panicked || tense || reading){
+     const dropY=-32.5+(sweatPhase%1)*4.5;
+     const sx=direction==="left"?6.4:-7.4;
+     r(sx-.4,dropY-.8,1.8,2.8,"#1a3357");
+     r(sx,dropY,1.1,1.7,"#74dcff");
+     r(sx,dropY,0.6,0.7,"#ebfbff");
+   }
+   // Double shiver lines around crouching/frozen students so fear reads from every angle.
+   if((tense || reading) && Math.sin(clock*16+id)>-.5){
+     r(-10.2,-33.5,1,2.2,"#b9d8ff");r(-11.4,-32.5,1,1.6,"#79a8ef");
+     r(9.2,-33.5,1,2.2,"#b9d8ff");r(10.4,-32.5,1,1.6,"#79a8ef");
+     if(tense){
+       r(-10.8,-24.5,1,2,"#9fc4ff");
+       r(9.8,-24.5,1,2,"#9fc4ff");
+     }
+   }
+   // Dread / panic mark above head when frozen by boss aura indoors or fleeing outdoors.
+   if(startle>0 || panicked || (freezeTimer>0 && bossAlive)){
+     const pop=Math.sin(clock*42)*0.4;
+     const badgeColor=panicked||startle>0?"#ff495c":"#d67aff";
+     const coreColor=panicked||startle>0?"#ffe48d":"#fff2ff";
+     r(-1.6,-46.5+pop,3.2,6.2,"#210f28");
+     r(-1,-45.7+pop,2,3.4,badgeColor);
+     r(-.6,-45.3+pop,1.2,2.2,coreColor);
+     r(-1,-41.7+pop,2,1.1,badgeColor);
+     if(startle>0 || freezeTimer>0){
+       r(-4.8,-44.8,1.6,.9,coreColor);
+       r(3.2,-44.8,1.6,.9,coreColor);
+     }
+   }
+ }
  c.restore();
 }
 const pack={manifest:{frameWidth:54,frameHeight:88,anchor:{x:27,y:84}},draw:drawStudent};
 
 export function createStudents(data,floor){
+ const campus=floor===3;
  return locations[floor].map(([ax,ay,bx,by],i)=>{
    const reading=bx===undefined,id=i+floor*16;
    if(!canStand(data,ax,ay)||(!reading&&!canReach(data,ax,ay,bx,by)))return null;
    const t=reading?0:((i*37+13)%91)/100;
-   return {id,spritePack:pack,scale:(data.player?.scale ?? 1)*(.86+(i%4)*.035),reading,clock:id*1.71,stride:0,
-     direction:"down",moving:false,speed:0,wait:0,goal:i%2,
+   return {id,floor,spritePack:pack,scale:(data.player?.scale ?? 1)*(.86+(i%4)*.035),reading,campus,
+     scared:true,panicked:false,crouching:false,freezeTimer:0,nextFreeze:1.8+(i%4)*1.1,
+     bossAlive:!campus,whisperText:"",whisperTimer:0,whisperCount:0,
+     thoughtText:"",thoughtTimer:0,thoughtCooldown:.6+(i%5)*.7,
+     startle:0,fleeCooldown:0,
+     clock:id*1.71,stride:0,direction:"down",moving:false,speed:0,wait:0,goal:i%2,
      ends:[[ax,ay],[bx,by]],x:reading?ax:ax+(bx-ax)*t,y:reading?ay:ay+(by-ay)*t};
  }).filter(Boolean);
 }
 
-export function updateStudents(students,player,dt){
+export function nearbyScaredStudent(map,player){
+  if(!map?.students?.length)return null;
+  let nearest=null,best=62;
+  for(const s of map.students){
+    if(s.campus || !s.scared || s.cheering)continue;
+    const dist=Math.hypot(s.x-player.x,s.y-player.y);
+    if(dist<=best && canReach(map.data,player.x,player.y,s.x,s.y)){
+      nearest=s;best=dist;
+    }
+  }
+  return nearest?{type:"student",item:nearest}:null;
+}
+
+export function whisperFromStudent(student,floor,boss,remainingBosses=2){
+  const pool=boss&&!boss.dead
+    ?(FLOOR_WHISPERS[floor]??FLOOR_WHISPERS[0])
+    :remainingBosses<=1
+      ?["Only one curse remains... please end this nightmare!","You're so close! One last boss holds the exit!"]
+      :REMAINING_WHISPERS;
+  const idx=(student.id+(student.whisperCount||0))%pool.length;
+  const text=pool[idx];
+  student.whisperText=text;
+  student.whisperTimer=3.2;
+  student.whisperCount=(student.whisperCount||0)+1;
+  return text;
+}
+
+export function drawStudentWhispers(ctx,students,mapWidth=Infinity){
+  for(const s of students){
+    if(s.cheering)continue;
+    const hasWhisper=s.whisperTimer>0 && Boolean(s.whisperText);
+    const hasThought=!hasWhisper && s.scared && s.thoughtTimer>0 && Boolean(s.thoughtText);
+    if(!hasWhisper && !hasThought)continue;
+    const remaining=hasWhisper?s.whisperTimer:s.thoughtTimer;
+    const duration=hasWhisper?3.2:THOUGHT_DISPLAY_SECONDS;
+    const fadeIn=Math.min(1,(duration-remaining)/.25);
+    const fadeOut=Math.min(1,remaining/.4);
+    const alpha=Math.min(fadeIn,fadeOut);
+    if(alpha<=0)continue;
+    const raw=hasWhisper?s.whisperText:s.thoughtText;
+    ctx.save();
+    ctx.globalAlpha=alpha;
+    ctx.font=hasWhisper?"600 9.5px Georgia, serif":"italic 9px Georgia, serif";
+    const text=raw.length>46?raw.slice(0,43)+"…":raw;
+    const w=Math.min(220,ctx.measureText(text).width+16);
+    const h=19;
+    const headY=s.y-(s.crouching?72:78)*s.scale;
+    const bx=Math.round(Math.max(8,Math.min(mapWidth-w-8,s.x-w/2)));
+    const by=Math.round(Math.max(8,headY-(hasThought?13:8)-h));
+    const cx=bx+w/2;
+    ctx.fillStyle=hasWhisper?"rgba(18, 9, 34, .92)":"rgba(15, 11, 30, .86)";
+    ctx.strokeStyle=hasWhisper?"rgba(218, 174, 255, .78)":"rgba(176, 198, 255, .58)";
+    ctx.lineWidth=1;
+    ctx.beginPath();
+    ctx.roundRect(bx,by,w,h,hasThought?9:5);
+    ctx.fill();
+    ctx.stroke();
+    if(hasThought){
+      const dotX=Math.max(bx+10,Math.min(bx+w-10,s.x));
+      for(const [dy,r] of [[3.5,2.2],[7.8,1.4]]){
+        ctx.beginPath();
+        ctx.arc(dotX+(r>1.8?-2:1),by+h+dy,r,0,Math.PI*2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+    ctx.fillStyle=hasWhisper?"#f7e4ff":"#dce8ff";
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.fillText(text,cx,by+h/2+.5,w-10);
+    ctx.restore();
+  }
+}
+
+function directionToward(ax,ay,bx,by){
+  const dx=bx-ax,dy=by-ay;
+  return Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");
+}
+
+function pickThought(previous,campus=false){
+  const pool=campus?OUTDOOR_THOUGHTS:AMBIENT_THOUGHTS;
+  const choices=pool.filter(t=>t!==previous);
+  return choices[Math.floor(Math.random()*choices.length)]??pool[0];
+}
+
+export function updateStudents(students,player,dt,options={}){
+ const cursed=options.cursed!==false;
+ const boss=options.boss??null;
+ const bossAlive=Boolean(boss && !boss.dead);
  for(const s of students){
    s.clock+=dt;
-   if(s.reading || s.cheering)continue;
+   if(s.whisperTimer>0){
+     s.whisperTimer=Math.max(0,s.whisperTimer-dt);
+     if(!s.whisperTimer)s.whisperText="";
+   }
+   if(!cursed || s.cheering){
+     s.scared=false;s.panicked=false;s.crouching=false;s.freezeTimer=0;s.startle=0;s.fleeCooldown=0;
+     s.bossAlive=false;s.whisperTimer=0;s.whisperText="";s.thoughtTimer=0;s.thoughtText="";
+     if(s.cheering)continue;
+   }else{
+     s.scared=true;
+     s.bossAlive=!s.campus && bossAlive;
+     if(s.whisperTimer>0){
+       s.thoughtTimer=0;
+     }else if(s.thoughtTimer>0){
+       s.thoughtTimer=Math.max(0,s.thoughtTimer-dt);
+       if(s.thoughtTimer===0){
+         s.thoughtText="";
+         s.thoughtCooldown=THOUGHT_WAIT_MIN+Math.random()*(THOUGHT_WAIT_MAX-THOUGHT_WAIT_MIN);
+       }
+     }else{
+       s.thoughtCooldown=(s.thoughtCooldown??THOUGHT_WAIT_MIN)-dt;
+       if(s.thoughtCooldown<=0){
+         s.thoughtText=pickThought(s.lastThought,s.campus);
+         s.lastThought=s.thoughtText;
+         s.thoughtTimer=THOUGHT_DISPLAY_SECONDS;
+       }
+     }
+   }
+   if(s.reading){
+     s.speed=0;s.moving=false;
+     s.crouching=!s.campus && s.scared;
+     if(s.scared){
+       if(!s.campus && boss){
+         const phase=Math.floor(s.clock*.55+s.id)%3;
+         const bossDir=directionToward(s.x,s.y,boss.x,boss.y);
+         const safeBossDir=bossDir==="up"?"down":bossDir;
+         s.direction=phase===0?safeBossDir:phase===1?"down":(safeBossDir==="left"?"right":"left");
+       }else{
+         const look=Math.floor(s.clock*.75+s.id)%4;
+         s.direction=s.campus?["down","right","up","down"][look]:["down","left","down","right"][look];
+       }
+     }
+     continue;
+   }
+   if(s.scared && !s.campus){
+     if(bossAlive && boss){
+       if(s.freezeTimer>0){
+         s.freezeTimer=Math.max(0,s.freezeTimer-dt);
+         s.crouching=true;
+         s.speed=0;s.moving=false;
+         s.direction=directionToward(s.x,s.y,boss.x,boss.y);
+         if(s.freezeTimer===0){
+           s.crouching=false;
+           const d0=Math.hypot(s.ends[0][0]-boss.x,s.ends[0][1]-boss.y);
+           const d1=Math.hypot(s.ends[1][0]-boss.x,s.ends[1][1]-boss.y);
+           s.goal=d1>d0?1:0;
+           s.nextFreeze=3.0+(s.id%4)*1.1;
+         }
+         continue;
+       }
+       s.nextFreeze=Math.max(0,(s.nextFreeze??2.5)-dt);
+       const bossDist=Math.hypot(boss.x-s.x,boss.y-s.y);
+       const endDist=Math.hypot(s.ends[s.goal][0]-boss.x,s.ends[s.goal][1]-boss.y);
+       const otherDist=Math.hypot(s.ends[1-s.goal][0]-boss.x,s.ends[1-s.goal][1]-boss.y);
+       if(s.nextFreeze<=0 || (bossDist<330 && endDist<otherDist)){
+         s.freezeTimer=1.2+(s.id%3)*.35;
+         s.crouching=true;
+         s.speed=0;s.moving=false;
+         s.direction=directionToward(s.x,s.y,boss.x,boss.y);
+         continue;
+       }
+     }
+     s.crouching=false;
+   }
+   if(s.scared && s.campus){
+     s.fleeCooldown=Math.max(0,(s.fleeCooldown||0)-dt);
+     if(!s.panicked && s.fleeCooldown<=0 && deptDistance(s.x,s.y)<PANIC_ENTER){
+       const d0=deptDistance(s.ends[0][0],s.ends[0][1]);
+       const d1=deptDistance(s.ends[1][0],s.ends[1][1]);
+       s.goal=d1>d0?1:0;
+       s.panicked=true;
+       s.startle=STARTLE_TIME;
+       s.wait=0;
+       s.speed=0;
+       const deptX=(DEPARTMENT_ZONE.minX+DEPARTMENT_ZONE.maxX)/2;
+       const deptY=(DEPARTMENT_ZONE.minY+DEPARTMENT_ZONE.maxY)/2;
+       s.direction=directionToward(s.x,s.y,deptX,deptY);
+     }
+     if(s.startle>0){
+       s.startle=Math.max(0,s.startle-dt);
+       s.moving=false;
+       s.speed=0;
+       continue;
+     }
+   }
    s.moving=false;
    const [x,y]=s.ends[s.goal],dx=x-s.x,dy=y-s.y,d=Math.hypot(dx,dy);
    const facing=Math.abs(dx)>Math.abs(dy)?dx>0?"right":"left":dy>0?"down":"up";
@@ -213,8 +520,14 @@ export function updateStudents(students,player,dt){
      continue;
    }
    if(d<.01){
+     if(s.panicked){
+       s.panicked=false;
+       s.fleeCooldown=1.4;
+       s.wait=1.5+(s.id%3)*.45;
+     }else{
+       s.wait=1.1+(s.id%4)*.45;
+     }
      s.goal=1-s.goal;
-     s.wait=1.1+(s.id%4)*.45;
      s.speed=0;
      continue;
    }
@@ -224,15 +537,18 @@ export function updateStudents(students,player,dt){
    const spacing=player.scale ?? 1;
    const gap=ahead>0 && offset<34*spacing ? ahead-Math.sqrt((42*spacing)**2-offset**2) : Infinity;
    const remaining=Math.min(d,gap);
-   const cruise=(78+(s.id%5)*6)*s.scale;
-   const target=Math.min(cruise,Math.sqrt(2*245*Math.max(0,remaining)));
-   s.speed+=Math.max(-340*dt,Math.min(275*dt,target-s.speed));
+   const baseCruise=(78+(s.id%5)*6)*s.scale;
+   const cruise=s.panicked?baseCruise*2.05:s.scared&&!s.campus?baseCruise*1.12:baseCruise;
+   const target=Math.min(cruise,Math.sqrt(2*(s.panicked?520:245)*Math.max(0,remaining)));
+   const accel=(s.panicked?620:275)*dt;
+   s.speed+=Math.max(-380*dt,Math.min(accel,target-s.speed));
    const distance=Math.min(remaining,s.speed*dt);
    if(remaining<.01){
      s.speed=0;
      s.blocked=(s.blocked||0)+dt;
      const [ox,oy]=s.ends[1-s.goal];
-     if(s.blocked>.85 && Math.hypot(ox-s.x,oy-s.y)>20){
+     const awayFromPlayer=Math.hypot(ox-player.x,oy-player.y)>Math.hypot(s.x-player.x,s.y-player.y);
+     if(s.blocked>1.1 && Math.hypot(ox-s.x,oy-s.y)>20 && awayFromPlayer){
        s.goal=1-s.goal;s.wait=.4;s.blocked=0;
      }
      continue;
@@ -240,7 +556,7 @@ export function updateStudents(students,player,dt){
    s.blocked=0;
    s.direction=facing;
    s.x+=dx*distance/d;s.y+=dy*distance/d;
-   s.stride+=strideIncrement(distance,s.scale);
+   s.stride+=strideIncrement(distance*(s.panicked?1.2:1),s.scale);
    s.moving=distance>0;
  }
 }

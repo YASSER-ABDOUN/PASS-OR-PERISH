@@ -267,3 +267,31 @@ kbd { display: inline-block; padding: 1px 5px; border: 1px solid var(--line); bo
   .quest-copy small{font-size:9px;letter-spacing:0}
   .route-hint{font-size:10px}
 }
+#touch-controls{display:none}
+@media (hover: none) and (pointer: coarse){
+  #touch-controls{
+    position:absolute;left:14px;right:14px;bottom:48px;
+    display:flex;justify-content:space-between;align-items:flex-end;
+    pointer-events:none;z-index:20;user-select:none;-webkit-user-select:none;
+  }
+  .scene.arriving #touch-controls{visibility:hidden;opacity:0}
+  .touch-dpad{
+    display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);
+    gap:4px;pointer-events:auto;
+  }
+  .touch-up{grid-area:1/2}
+  .touch-left{grid-area:2/1}
+  .touch-right{grid-area:2/3}
+  .touch-down{grid-area:3/2}
+  .touch-actions{display:flex;gap:8px;align-items:flex-end;pointer-events:auto}
+  #touch-controls button{
+    display:grid;place-items:center;padding:0;min-width:44px;min-height:44px;
+    border-radius:50%;border:1px solid #d196f0a6;background:#190c2bc4;
+    color:#ffe6b6;font:700 13px system-ui,sans-serif;touch-action:none;
+    box-shadow:0 3px 10px #06020e99;
+  }
+  #touch-controls .touch-primary{
+    width:56px;height:56px;font-size:17px;border-color:#ffd487;background:#3a1954d9;
+  }
+  #touch-controls button.active{background:#5d2984e6;scale:.94}
+}

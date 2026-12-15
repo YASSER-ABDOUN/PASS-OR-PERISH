@@ -62,20 +62,144 @@ export function burst(c,x,y,color,f,reach){
   c.translate(x,y);
   c.globalAlpha=1-f;
   c.strokeStyle=color;
-  c.lineWidth=3;
-  c.beginPath();c.arc(0,0,reach*.58*Math.sqrt(f)+5,0,Math.PI*2);c.stroke();
+  c.lineWidth=3.5;
+  c.beginPath();c.arc(0,0,reach*.62*Math.sqrt(f)+6,0,Math.PI*2);c.stroke();
+  c.lineWidth=2.5;
   c.beginPath();
-  for(let i=0;i<19;i++){
+  for(let i=0;i<22;i++){
     const a=i*2.4, r=reach*(.55+.45*Math.sin(i*7)**2);
     const dx=r*Math.cos(a),dy=r*Math.sin(a);
     c.moveTo(dx*f,dy*f+45*f*f);
-    c.lineTo(dx*(f+.16),dy*(f+.16)+45*f*f);
+    c.lineTo(dx*(f+.18),dy*(f+.18)+45*f*f);
   }
   c.stroke();
-  if(f<.4){
-    c.fillStyle="white";
-    c.rotate(f);
-    c.fillRect(-24,-2,48,4);c.fillRect(-2,-24,4,48);
+  if(f<.42){
+    const s=1-f/.42;
+    c.fillStyle="#ffffff";
+    c.beginPath();c.arc(0,0,10*s,0,Math.PI*2);c.fill();
+    c.rotate(f*2.2);
+    c.fillRect(-26*s,-2,52*s,4);c.fillRect(-2,-26*s,4,52*s);
+  }
+  c.restore();
+}
+
+export function drawGroundZone(c,{x,y,r,color,power,charging,age,t,style="chancellor"}){
+  c.save();
+  c.translate(x,y);
+  const ry=r>300?24:19;
+  // Soft radial floor aura.
+  const aura=c.createRadialGradient(0,0,Math.max(8,r*.12),0,0,r);
+  aura.addColorStop(0,color+(charging?"38":"58"));
+  aura.addColorStop(.75,color+"24");
+  aura.addColorStop(1,color+"00");
+  c.save();
+  c.scale(1,ry/Math.max(1,r));
+  c.fillStyle=aura;
+  c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();
+  c.restore();
+
+  // Outer floor rim & closing telegraph fill ring.
+  c.strokeStyle=color;
+  c.lineWidth=charging?2.5:3.5;
+  c.globalAlpha=charging?.88:power;
+  c.beginPath();c.ellipse(0,0,r,ry,0,0,Math.PI*2);c.stroke();
+
+  if(charging){
+    const fillR=Math.max(6,r*power);
+    const fillRy=Math.max(3,ry*power);
+    c.fillStyle=color+"42";
+    c.beginPath();c.ellipse(0,0,fillR,fillRy,0,0,Math.PI*2);c.fill();
+    c.strokeStyle="#ffffffcc";
+    c.lineWidth=1.5;
+    c.beginPath();c.ellipse(0,0,fillR,fillRy,0,0,Math.PI*2);c.stroke();
+
+    // Style-specific ground markings inside the telegraph ellipse.
+    c.save();
+    c.scale(1,ry/Math.max(1,r));
+    c.strokeStyle=color;
+    c.lineWidth=2;
+    if(style==="cyber"){
+      for(let k=0;k<4;k++){
+        const a=t*2.4+k*Math.PI/2;
+        c.beginPath();c.arc(0,0,r*.84,a,a+.74);c.stroke();
+      }
+      c.strokeStyle=color+"88";
+      c.lineWidth=1.5;
+      c.beginPath();
+      c.moveTo(-r*.92,0);c.lineTo(r*.92,0);
+      c.moveTo(0,-r*.58);c.lineTo(0,r*.58);
+      c.stroke();
+      // Diamond target reticle that contracts onto target as charge fills.
+      const dr=r*(.52-.24*power);
+      c.strokeStyle="#c8ffff";
+      c.lineWidth=2;
+      c.beginPath();c.moveTo(0,-dr);c.lineTo(dr,0);c.lineTo(0,dr);c.lineTo(-dr,0);c.closePath();c.stroke();
+      const lock=r*(1.05-.35*power);
+      c.strokeStyle="#dcffff";
+      c.lineWidth=2.5;
+      for(const sx of [-1,1]){
+        c.beginPath();
+        c.moveTo(sx*lock,-r*.3);c.lineTo(sx*(lock+14),0);c.lineTo(sx*lock,r*.3);
+        c.stroke();
+      }
+    }else if(style==="math"){
+      c.save();
+      c.rotate(t*1.1);
+      c.beginPath();
+      for(let k=0;k<6;k++){
+        const a=k*Math.PI/3;
+        const px=Math.cos(a)*r*.78,py=Math.sin(a)*r*.78;
+        k?c.lineTo(px,py):c.moveTo(px,py);
+      }
+      c.closePath();c.stroke();
+      c.restore();
+      c.beginPath();c.moveTo(-r*.9,0);c.lineTo(r*.9,0);c.stroke();
+    }else{
+      c.save();
+      c.rotate(-t*1.4);
+      for(let k=0;k<8;k++){
+        const a=k*Math.PI/4;
+        c.beginPath();
+        c.moveTo(Math.cos(a)*r*.68,Math.sin(a)*r*.68);
+        c.lineTo(Math.cos(a)*r*.94,Math.sin(a)*r*.94);
+        c.stroke();
+      }
+      c.restore();
+    }
+    c.restore();
+
+    // Rising ground danger sparks around perimeter.
+    c.fillStyle="#ffffffd0";
+    const sparks=r>300?16:6;
+    for(let i=0;i<sparks;i++){
+      const phase=(t*2.2+i*.37)%1;
+      const sx=((i*137)%100/50-1)*r*.85;
+      c.globalAlpha=(1-phase)*power;
+      c.fillRect(sx,-phase*46,2.5,6);
+    }
+  }else{
+    // Impact shockwave ring & ground fracture cracks.
+    const waveR=r*(1+age*1.15);
+    const waveRy=ry*(1+age*1.15);
+    c.globalAlpha=Math.max(0,power);
+    c.strokeStyle="#ffffff";
+    c.lineWidth=Math.max(1,5*power);
+    c.beginPath();c.ellipse(0,0,waveR,waveRy,0,0,Math.PI*2);c.stroke();
+    if(style==="cyber"){
+      c.strokeStyle="#9cf8ff";
+      c.lineWidth=Math.max(1,2.5*power);
+      c.beginPath();c.ellipse(0,0,waveR*1.16,waveRy*1.16,0,0,Math.PI*2);c.stroke();
+    }
+    c.strokeStyle=color;
+    c.lineWidth=Math.max(1,3*power);
+    for(let k=0;k<(r>300?12:6);k++){
+      const ang=(k/(r>300?12:6))*Math.PI*2+.3;
+      const cx=Math.cos(ang)*r*.95,cy=Math.sin(ang)*ry*.95;
+      c.beginPath();c.moveTo(0,0);
+      c.lineTo(cx*.55,cy*.55-4);
+      c.lineTo(cx,cy);
+      c.stroke();
+    }
   }
   c.restore();
 }
@@ -185,6 +309,21 @@ export class Chancellor {
       c.drawImage(rune(warning?this.spell.color:"#d24aff"),-214,-214);
       c.restore();
     }
+    if(hp && hp<.5){
+      c.save();
+      const aura=c.createRadialGradient(x,y-185,20,x,y-185,215);
+      aura.addColorStop(0,"rgba(218, 66, 255, .24)");
+      aura.addColorStop(1,"rgba(218, 66, 255, 0)");
+      c.fillStyle=aura;
+      c.fillRect(x-215,y-400,430,430);
+      c.strokeStyle="#e580ffaa";
+      c.lineWidth=2.5;
+      for(let k=0;k<4;k++){
+        const a=t*2.8+k*Math.PI/2;
+        c.beginPath();c.arc(x,y-185,128+14*Math.sin(t*5+k),a,a+.95);c.stroke();
+      }
+      c.restore();
+    }
     c.save();
     c.translate(x,y);
     drawPose(c,frame,frozen,hp && flash>0,brush=>paintPose(brush,frame));
@@ -246,41 +385,52 @@ export class Chancellor {
       c.strokeStyle=c.shadowColor=s.color;
       c.shadowBlur=0;
       c.lineWidth=3;
-      if(warning){
-        c.fillStyle="#140823ed";
-        c.fillRect(220,136,594,56);
-        c.font="bold 23px Georgia";
-        c.textAlign="center";
-        c.fillStyle="white";
-        c.fillText(s.name+"   ·   "+(index===3?"JUMP":"MOVE OR JUMP"),517,171);
-        c.fillStyle=s.color;
-        c.fillRect(220,189,594*progress,3);
-      }
       for(const mark of strike?.marks??this.marks){
+        const w=index===3?475:s.radius;
+        drawGroundZone(c,{x:mark,y,r:w,color:s.color,power,charging:Boolean(warning),age,t,style:"chancellor"});
         c.save();
         c.translate(mark,y);
-        c.globalAlpha=strike?power:.85;
-        const w=index===3?475:s.radius;
-        c.fillStyle=s.color+"55";
-        c.beginPath();c.ellipse(0,0,w,19,0,0,Math.PI*2);c.fill();c.stroke();
-        c.fillStyle=s.color;
-        c.fillRect(-w*power,-5,w*2*power,6);
+        c.globalAlpha=strike?power:.9;
+        c.strokeStyle=s.color;
+        c.lineWidth=3;
         if(index===1){
-          c.translate(0,strike?-50-age*150:-300+250*progress**3);
+          const dropY=strike?-48-age*165:-300+252*progress**3;
+          if(!strike){
+            c.strokeStyle=s.color;c.lineWidth=2;
+            c.beginPath();c.ellipse(0,-300,44*progress,11*progress,0,0,Math.PI*2);c.stroke();
+          }
+          c.translate(0,dropY);
           c.rotate(.24*Math.sin(t*9));
+          c.fillStyle=s.color+"44";
+          c.fillRect(-28,-36,56,72);
           c.fillStyle="#ffecd2";c.fillRect(-23,-31,46,62);
-          c.strokeRect(-23,-31,46,62);
+          c.strokeStyle="#bb133b";c.lineWidth=2.5;c.strokeRect(-23,-31,46,62);
           c.font="bold 38px Georgia";c.textAlign="center";c.fillStyle="#bb133b";c.fillText("F",0,12);
         }else if(index===2){
+          const links=strike?13:Math.ceil(progress*5);
           for(const side of [-1,1]){
-            for(let i=0;i<(strike?14:progress*5);i++){
-              c.beginPath();c.ellipse(side*(40+6*Math.sin(i+t*7)),-i*14,i%2?4:9,11,0,0,Math.PI*2);c.stroke();
+            const bx=side*36;
+            c.fillStyle="#3a165e";
+            c.beginPath();c.ellipse(bx,0,12,5,0,0,Math.PI*2);c.fill();c.stroke();
+            for(let i=0;i<links;i++){
+              const lx=bx+side*6*Math.sin(i+t*8);
+              const ly=-10-i*16;
+              c.strokeStyle=i%2?s.color:"#f4ddff";
+              c.lineWidth=3;
+              c.beginPath();c.ellipse(lx,ly,i%2?5:9,10,0,0,Math.PI*2);c.stroke();
             }
           }
         }else if(strike){
-          for(let i=-w;i<=w;i+=21){
-            const h=(index===3?105:175)*power*(.6+.4*Math.cos(i*29));
-            c.beginPath();c.moveTo(i,0);c.lineTo(i+8,-h);c.lineTo(i+16,0);c.fill();
+          const colW=index===3?w*.92:w*.52;
+          const beam=c.createLinearGradient(0,0,0,-260);
+          beam.addColorStop(0,s.color+"90");
+          beam.addColorStop(1,s.color+"00");
+          c.fillStyle=beam;
+          c.fillRect(-colW,-260*power,colW*2,260*power);
+          for(let i=-w;i<=w;i+=22){
+            const h=(index===3?128:192)*power*(.6+.4*Math.cos(i*29));
+            c.fillStyle=i%44===0?"#ffdff7":s.color;
+            c.beginPath();c.moveTo(i,0);c.lineTo(i+9,-h);c.lineTo(i+18,0);c.fill();
           }
         }
         c.restore();

@@ -87,9 +87,10 @@ function glowSprite({radius, kind}) {
   return sprite;
 }
 
-export function drawLights(ctx, lights, view, time, reducedMotion) {
+export function drawLights(ctx, lights, view, time, reducedMotion, options = {}) {
   const width = view.width / view.scale;
   const height = view.height / view.scale;
+  const tense = Boolean(options.tense);
   ctx.save();
   ctx.globalCompositeOperation = "screen";
   for (const light of lights) {
@@ -98,9 +99,89 @@ export function drawLights(ctx, lights, view, time, reducedMotion) {
         y + radius < view.y || y - radius > view.y + height) continue;
     // Keep the source fixed on the painted bulb while varying its intensity.
     const level = kind === "flame" ? .26 : .19;
-    ctx.globalAlpha = reducedMotion ? level :
+    let alpha = reducedMotion ? level :
       level + .04 * Math.sin(time * (kind === "flame" ? 5.4 : 2.1) + x) + .018 * Math.sin(time * 12.7 + y);
+    if (tense && !reducedMotion) {
+      const stutter = Math.sin(time * 21.3 + x * .7) * Math.sin(time * 8.9 + y * .4);
+      const flicker = stutter > .8 ? .42 : stutter < -.86 ? .58 : 1;
+      alpha = Math.max(.04, alpha * flicker + (kind === "flame" ? .02 * Math.sin(time * 16 + x) : 0));
+    }
+    ctx.globalAlpha = alpha;
     ctx.drawImage(glowSprite(light), x - radius, y - radius);
+  }
+  ctx.restore();
+}
+
+export function drawTensionAtmosphere(ctx, view, time, reducedMotion, bossAlive, boss = null) {
+  const width = view.width / view.scale;
+  const height = view.height / view.scale;
+  const cx = view.x + width / 2;
+  const cy = view.y + height / 2;
+  const outer = Math.hypot(width, height) * .56;
+  const inner = outer * .38;
+  const pulse = reducedMotion ? 0 : .035 * Math.sin(time * 2.4);
+  const edgeAlpha = (bossAlive ? .31 : .18) + pulse;
+  ctx.save();
+  if (boss && !boss.dead) {
+    const color = boss.name === "LINUS" ? "56, 224, 255" : boss.name === "AL-KHAWARIZMI" ? "255, 138, 214" : "202, 92, 255";
+    const auraR = 230 + (reducedMotion ? 0 : 18 * Math.sin(time * 2.6));
+    const aura = ctx.createRadialGradient(boss.x, boss.y - 28, 18, boss.x, boss.y - 28, auraR);
+    aura.addColorStop(0, `rgba(${color}, .18)`);
+    aura.addColorStop(.5, `rgba(${color}, .07)`);
+    aura.addColorStop(1, `rgba(${color}, 0)`);
+    ctx.fillStyle = aura;
+    ctx.fillRect(boss.x - auraR, boss.y - 28 - auraR, auraR * 2, auraR * 2);
+    if (!reducedMotion) {
+      ctx.fillStyle = `rgba(${color}, .35)`;
+      for (let i = 0; i < 10; i++) {
+        const a = time * .9 + i * .628;
+        const r = 42 + ((time * 26 + i * 23) % 130);
+        ctx.fillRect(boss.x + Math.cos(a) * r, boss.y - 28 + Math.sin(a) * r * .62, 2, 2);
+      }
+    }
+  }
+  if (!reducedMotion) {
+    ctx.fillStyle = "rgba(218, 210, 255, .14)";
+    for (let i = 0; i < 22; i++) {
+      const mx = view.x + ((i * 193 + time * (8 + i % 5 * 2) + Math.sin(time + i) * 14) % width);
+      const my = view.y + ((i * 137 + time * (4 + i % 3)) % height);
+      ctx.fillRect(mx, my, 1.5, 1.5);
+    }
+  }
+  const shadow = ctx.createRadialGradient(cx, cy, inner, cx, cy, outer);
+  shadow.addColorStop(0, "rgba(10, 6, 22, 0)");
+  shadow.addColorStop(.68, `rgba(12, 7, 28, ${(edgeAlpha * .45).toFixed(3)})`);
+  shadow.addColorStop(1, `rgba(7, 4, 18, ${edgeAlpha.toFixed(3)})`);
+  ctx.fillStyle = shadow;
+  ctx.fillRect(view.x, view.y, width, height);
+  ctx.restore();
+}
+
+export function drawCampusAtmosphere(ctx, view, time, reducedMotion, liberated) {
+  const width = view.width / view.scale;
+  const height = view.height / view.scale;
+  ctx.save();
+  if (liberated) {
+    const sun = ctx.createLinearGradient(view.x, view.y, view.x, view.y + height);
+    sun.addColorStop(0, "rgba(255, 198, 108, .14)");
+    sun.addColorStop(.65, "rgba(255, 220, 150, .05)");
+    sun.addColorStop(1, "rgba(255, 180, 96, 0)");
+    ctx.fillStyle = sun;
+    ctx.fillRect(view.x, view.y, width, height);
+  }
+  if (!reducedMotion) {
+    for (let i = 0; i < 18; i++) {
+      const lx = view.x + ((i * 173 + time * (16 + i % 4 * 4)) % width);
+      const ly = view.y + ((i * 97 + time * (9 + i % 3 * 3) + Math.sin(time * 2 + i) * 10) % height);
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.rotate(time * 1.4 + i);
+      ctx.fillStyle = liberated
+        ? (i % 2 ? "rgba(255, 225, 138, .48)" : "rgba(255, 178, 128, .42)")
+        : (i % 2 ? "rgba(182, 206, 152, .32)" : "rgba(218, 178, 132, .28)");
+      ctx.fillRect(-2, -1, 4, 2);
+      ctx.restore();
+    }
   }
   ctx.restore();
 }

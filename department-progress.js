@@ -1,4 +1,4 @@
-﻿export const newRun=()=>({hp:100,ec:0,lp:0});
+export const newRun=()=>({hp:100,ec:0,lp:0});
 export const healAmount=stats=>Math.min(30,100-stats.hp);
 
 export function reward(stats,key){

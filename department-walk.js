@@ -3,20 +3,22 @@ import { talkToGuard } from "./department-guard.js";
 import {finale,endingFor} from "./department-finale.js";
 import {newRun,showStats,resolveFight,chooseReward} from "./department-progress.js";
 let stats=newRun();
+let runMeta={startedAt:performance.now(),fights:0,dodges:0};
+let controlsHintShown=false;
 let celebrating=false;
 let headingHome=false;
 const stairWarnings=[
   "The steps fall silent. LINUS still holds the key.",
   "The stairs twist back. AL-KHAWARIZMI's curse remains."
 ];
-import {createStudents,updateStudents,loadStudentArt} from "./department-students.js";
+import {createStudents,updateStudents,loadStudentArt,nearbyScaredStudent,whisperFromStudent,drawStudentWhispers} from "./department-students.js";
 import {song,cue,sound,volume,approach} from "./game-sound.js";
 import {takeExam} from "./department-exams.js";
 import {drawBossMarker, loadBoss, nearbyBoss, openEncounter} from "./department-bosses.js";
 import { installBookOptions } from "./department-book-options.js";
 import { loadDepartmentCharacter } from "./department-characters.js";
 import { clamp, resetDoors, doorOpen, shapeAt, toggleDoor } from "./department-geometry.js";
-import { drawLights, footSurface, lightsFor } from "./department-details.js";
+import { drawLights, drawTensionAtmosphere, drawCampusAtmosphere, footSurface, lightsFor } from "./department-details.js";
 import { createFootsteps } from "./department-audio.js";
 import { loadCampus, loadMap, floors, resolveSpawn } from "./department-map.js";
 import { CAMPUS, CAMPUS_START, campusGuide } from "./department-campus.js";
@@ -89,6 +91,10 @@ function announceFloor(data){
     {opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.66},{opacity:0}
   ],{duration:reducedMotion.matches?1400:2200,fill:"forwards"});
   titleAnimation.onfinish=finishArrival;
+  if(!controlsHintShown && floor===CAMPUS && !headingHome){
+    controlsHintShown=true;
+    report("Move: WASD / Arrows  ·  Run: Shift  ·  Interact: E  ·  Map: M",5500);
+  }
 }
 
 function report(message,duration=1700) {
@@ -142,7 +148,9 @@ function land(stair) {
 function restartAdventure(){
   guardHeard=false;
   headingHome=false;
-  for(const map of maps)for(const student of map.students)student.cheering=false;
+  runMeta={startedAt:performance.now(),fights:0,dodges:0};
+  for(const map of maps)for(const student of map.students)
+    Object.assign(student,{cheering:false,scared:true,panicked:false,crouching:false,freezeTimer:0,whisperTimer:0,whisperText:"",thoughtTimer:0,thoughtText:"",thoughtCooldown:1,startle:0,fleeCooldown:0,speed:0});
   stats=newRun();
   showStats(stats);
   for(const map of maps){
@@ -170,6 +178,8 @@ async function challenge(item){
       item.failed=true;
       song("");
       const fight=await new Promise(resolve=>openEncounter(item,player.hero,stats,resolve));
+      runMeta.fights++;
+      runMeta.dodges+=fight.dodges||0;
       const outcome=resolveFight(stats,fight.outcome,fight.hp);
       showStats(stats);
       if(outcome==="respawn"){
@@ -193,8 +203,9 @@ async function challenge(item){
     if(!reducedMotion.matches)await new Promise(resolve=>setTimeout(resolve,1100));
     if(endingFor(maps.slice(0,3).map(m=>m.boss))){
       headingHome=true;
-      for(const map of maps)for(const student of map.students)student.cheering=true;
-      report("The last curse has faded. Follow the compass outside.",4200);
+      for(const map of maps)for(const student of map.students)
+        Object.assign(student,{cheering:true,scared:false,panicked:false,crouching:false,freezeTimer:0,whisperTimer:0,whisperText:"",thoughtTimer:0,thoughtText:"",startle:0});
+      report("The last curse has faded. Follow the compass outside. Your friends and the missing students are waiting for you there.",5500);
       cue("bloom",.26);
     }else{
       await chooseReward(stats,item.name);
@@ -219,6 +230,18 @@ function interact() {
   if (!activeInteraction) return;
   finishArrival();
   const {type, item} = activeInteraction;
+  if(type==="guard" && guardHeard){
+    const defeated=maps.slice(0,3).filter(m=>m.boss?.dead).length;
+    const lines=[
+      "Stay sharp inside. Each professor guards a floor — watch for clues or face their exam.",
+      "One curse broken already. Keep climbing — the upper floors grow colder.",
+      "Two down, only AKASHA remains at the top. Don't falter now.",
+      "You freed everyone inside! Step forward to claim your graduation."
+    ];
+    report(lines[defeated],3600);
+    cue("warp",.06,1.05);
+    return;
+  }
   if(type==="guard" || (type==="portal" && floor===CAMPUS && !guardHeard)){
     talking=true;
     keys.clear();
@@ -239,6 +262,13 @@ function interact() {
   if(type==="boss"){
     if(item.dead || !nearbyBoss(maps[floor],player))return;
     challenge(item);
+    return;
+  }
+  if(type==="student"){
+    const remainingBosses=maps.slice(0,3).filter(m=>m.boss && !m.boss.dead).length;
+    const whisper=whisperFromStudent(item,floor,maps[floor].boss,remainingBosses);
+    report(whisper,3200);
+    cue("warp",.07,.75);
     return;
   }
   if(type==="stairs" && item.destination>floor && !maps[floor].boss.dead){
@@ -302,8 +332,10 @@ async function honorGraduate(){
     // Let the player see the campus before the certificate appears.
     await new Promise(resolve=>setTimeout(resolve,reducedMotion.matches?250:1300));
     celebrating=false;
+    const elapsedSec=Math.max(1,Math.round((performance.now()-runMeta.startedAt)/1000));
     await finale({bosses:maps.slice(0,3).map(m=>m.boss),crowd:maps[0].students,
-      hero:player.hero,pack:player.spritePack,name:player.name});
+      hero:player.hero,pack:player.spritePack,name:player.name,
+      summary:{elapsedSec,fights:runMeta.fights,dodges:runMeta.dodges}});
     restartAdventure();
   }finally{
     scene.classList.remove("arriving");
@@ -422,10 +454,12 @@ function updateInterface(map, time) {
     activeInteraction = nearbyBoss(map,player) ?? findInteraction(data, player, ready);
     if(!activeInteraction && floor===CAMPUS && Math.hypot(player.x-guide.x,player.y-guide.y)<=48)
       activeInteraction={type:"guard",item:guide};
+    if(!activeInteraction && floor!==CAMPUS && !headingHome)
+      activeInteraction=nearbyScaredStudent(map,player);
   }
   $("prompt").hidden = !activeInteraction;
   if (activeInteraction) {
-    const label = headingHome && activeInteraction.type==="portal" ? "Step outside" : activeInteraction.type==="guard" ? "Talk to guard" : activeInteraction.type==="boss" ? (activeInteraction.item.failed?"Fight ":"Take exam - ")+activeInteraction.item.name : activeInteraction.type === "portal" ? activeInteraction.item.label :
+    const label = headingHome && activeInteraction.type==="portal" ? "Step outside" : activeInteraction.type==="guard" ? "Talk to guard" : activeInteraction.type==="student" ? "Listen" : activeInteraction.type==="boss" ? (activeInteraction.item.failed?"Fight ":"Take exam - ")+activeInteraction.item.name : activeInteraction.type === "portal" ? activeInteraction.item.label :
       interactionLabel(data, activeInteraction);
     if ($("prompt-label").textContent !== label) $("prompt-label").textContent = label;
   }
@@ -462,12 +496,16 @@ function frame(time) {
   guidance.update(ctx,maps,floor,guardHeard,player,time,delta,reducedMotion.matches,activeInteraction,
     talking || fighting || transition || inspected || $("pause-menu").open);
   if(!talking && !transition && !$("pause-menu").open && !reducedMotion.matches)
-    updateStudents(map.students,player,delta);
-  const visible=map.students.filter(s=>s.x>view.x-40 && s.x<view.x+view.width/view.scale+40 &&
+    updateStudents(map.students,player,delta,{cursed:!headingHome,boss:map.boss});
+  const visible=map.students.filter(s=>s.x>view.x-115 && s.x<view.x+view.width/view.scale+115 &&
     s.y>view.y-15 && s.y<view.y+view.height/view.scale+95);
   renderActors(ctx,map,[...visible,...map.actors],time);
   if(!headingHome)drawBossMarker(ctx,floor===CAMPUS ? guide : map.boss);
-  drawLights(ctx, lightsFor(map.data), view, time / 1000, reducedMotion.matches);
+  const insideCursed=floor!==CAMPUS && !headingHome;
+  drawLights(ctx, lightsFor(map.data), view, time / 1000, reducedMotion.matches, {tense: insideCursed});
+  if(insideCursed)drawTensionAtmosphere(ctx, view, time / 1000, reducedMotion.matches, Boolean(map.boss && !map.boss.dead), map.boss);
+  else if(floor===CAMPUS)drawCampusAtmosphere(ctx, view, time / 1000, reducedMotion.matches, headingHome);
+  drawStudentWhispers(ctx,visible,map.data.width);
   const professor=map.boss;
   approach(professor && !professor.dead && !transition && !$("pause-menu").open
     ? Math.hypot(player.x-professor.x,player.y-professor.y) : Infinity);
@@ -582,8 +620,29 @@ async function main() {
     if (key === "e" && !event.repeat) interact();
   });
   window.addEventListener("keyup", event => keys.delete(keyName(event)));
-  window.addEventListener("blur", () => keys.clear());
-  document.addEventListener("visibilitychange", () => keys.clear());
+  const clearTouch=()=>document.querySelectorAll("#touch-controls button.active").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll("#touch-controls [data-hold]").forEach(btn=>{
+    const key=btn.dataset.hold;
+    const release=()=> {keys.delete(key);btn.classList.remove("active");};
+    btn.addEventListener("pointerdown",e=>{
+      e.preventDefault();beginSound();
+      if(talking||fighting||transition||pause.open)return;
+      btn.setPointerCapture?.(e.pointerId);
+      keys.add(key);btn.classList.add("active");
+    });
+    btn.addEventListener("pointerup",release);
+    btn.addEventListener("pointercancel",release);
+  });
+  document.querySelectorAll("#touch-controls [data-tap]").forEach(btn=>{
+    btn.addEventListener("pointerdown",e=>{
+      e.preventDefault();beginSound();
+      if(talking||fighting||transition||pause.open)return;
+      if(btn.dataset.tap==="e")interact();
+      else if(btn.dataset.tap==="q" && !$("guidance").hidden)guidance.reveal();
+    });
+  });
+  window.addEventListener("blur", () => { keys.clear(); clearTouch(); });
+  document.addEventListener("visibilitychange", () => { keys.clear(); clearTouch(); });
   requestAnimationFrame(frame);
   campScreen.hide();
   document.body.dataset.gameReady="true";

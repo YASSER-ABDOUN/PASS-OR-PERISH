@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -32,8 +32,36 @@ p{position:absolute;background:#180d26;padding:1em;font:22px Georgia}
   #battle-pause .keyboard-setting{margin-block:6px}
   #battle-pause button{height:44px;width:206px;font-size:17px}
 }
+#touch-fight{display:none}
+@media (hover: none) and (pointer: coarse){
+  #touch-fight{
+    position:fixed;inset:auto 14px 14px 14px;display:flex;justify-content:space-between;align-items:flex-end;
+    pointer-events:none;z-index:20;user-select:none;-webkit-user-select:none;
+  }
+  .tf-group{display:flex;gap:8px;align-items:center;pointer-events:auto}
+  #touch-fight button{
+    width:50px;height:50px;border-radius:50%;border:1px solid #d79bf6b0;
+    background:#1c0c32c8;color:#ffe6b6;font:700 14px system-ui,sans-serif;touch-action:none;
+    box-shadow:0 3px 10px #06020e99;
+  }
+  #touch-fight button.tf-atk{width:60px;height:60px;border-color:#ffd487;background:#441c5cd9}
+  #touch-fight button.active{background:#662d8ee6;scale:.94}
+}
 </style>
 <canvas width="1280" height="720" aria-label="Side Fight"></canvas>
+<div id="touch-fight" aria-label="Touch combat controls">
+  <div class="tf-group">
+    <button type="button" data-key="ArrowLeft" aria-label="Move left">&#9664;</button>
+    <button type="button" data-key="ArrowRight" aria-label="Move right">&#9654;</button>
+    <button type="button" data-key="ArrowUp" aria-label="Jump">&#9650;</button>
+  </div>
+  <div class="tf-group">
+    <button type="button" data-key="KeyQ" aria-label="Skill Q">Q</button>
+    <button type="button" data-key="KeyE" aria-label="Skill E">E</button>
+    <button type="button" class="tf-atk" data-key="Space" aria-label="Attack">ATK</button>
+    <button type="button" data-action="pause" aria-label="Pause">&#10074;&#10074;</button>
+  </div>
+</div>
 <dialog id="battle-pause" aria-labelledby="battle-title">
   <h2 id="battle-title">Paused</h2>
   <label class="keyboard-setting">Keyboard

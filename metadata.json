@@ -1,0 +1,6 @@
+{
+  "name": "Pass or Perish",
+  "description": "A 2D RPG dungeon adventure across the Computer Science Department where students face cursed professors, exams, and side-scrolling magic battles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

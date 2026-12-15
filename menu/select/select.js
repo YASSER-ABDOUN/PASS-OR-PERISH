@@ -3,10 +3,10 @@
   const ASSETS = "select/assets/";
   // id = the value department-walk.js reads from ?character=
   const CHARACTERS = [
-    { key: "corazon", id: "abdesamed-new", name: "CORAZON", story: "\"CORAZON\" was a lonely student who spent his years chasing the secret of ice's power, hoping to use it to keep those he loved from being lost. But when he finally mastered the power of ice, he found he had lost everything." },
-    { key: "manar", id: "manar", name: "ASTRAEA", story: "\"ASTRAEA\" was a quiet girl who didn't talk much, but she found in roses her own language and her silent strength. She turns her thorns into swords and her petals into healing, protecting those she loves and tending their wounds, and making anyone who hurts them pay the price." },
-    { key: "yasser", id: "yasser", name: "AZEAL", story: "In a city whose noise never settles, \"AZEAL\" caught the echoes of the past that everyone else ignores, and learned to shape them into waves of sound. He no longer uses them to remember what has passed, but to stay alive in the face of what is yet to come." },
-    { key: "anaghim", id: "anaghim", name: "MEL", story: "\"MEL\" was a strange girl who drifted between worlds, chasing a forgotten truth whose features even she can't remember. She carries violet lightning and a restless wind in her hands, and goes after a secret that may reveal to her who she is." }
+    { key: "corazon", id: "abdesamed-new", name: "CORAZON", skills: ["Frost Crown", "Snowfall"], story: "\"CORAZON\" was a lonely student who spent his years chasing the secret of ice's power, hoping to use it to keep those he loved from being lost. But when he finally mastered the power of ice, he found he had lost everything." },
+    { key: "manar", id: "manar", name: "ASTRAEA", skills: ["Bramble", "Heal"], story: "\"ASTRAEA\" was a quiet girl who didn't talk much, but she found in roses her own language and her silent strength. She turns her thorns into swords and her petals into healing, protecting those she loves and tending their wounds, and making anyone who hurts them pay the price." },
+    { key: "yasser", id: "yasser", name: "AZEAL", skills: ["Shockwave", "Tempo"], story: "In a city whose noise never settles, \"AZEAL\" caught the echoes of the past that everyone else ignores, and learned to shape them into waves of sound. He no longer uses them to remember what has passed, but to stay alive in the face of what is yet to come." },
+    { key: "anaghim", id: "anaghim", name: "MEL", skills: ["Storm", "Rift"], story: "\"MEL\" was a strange girl who drifted between worlds, chasing a forgotten truth whose features even she can't remember. She carries violet lightning and a restless wind in her hands, and goes after a secret that may reveal to her who she is." }
   ];
 
   function el(tag, className, props = {}) {
@@ -47,6 +47,12 @@
       const panel = el("section", "cs-panel");
       panel.append(img("", `panel-${c.key}.png`));
       panel.append(el("h2", "cs-name", { textContent: c.name }));
+      const skills = el("div", "cs-skills");
+      skills.append(
+        el("span", "cs-skill", { textContent: `Q \u00b7 ${c.skills[0]}` }),
+        el("span", "cs-skill", { textContent: `E \u00b7 ${c.skills[1]}` })
+      );
+      panel.append(skills);
       panel.append(el("p", "cs-story", { textContent: c.story }));
       box.append(card, hero, panel);
       return { card, hero, panel };

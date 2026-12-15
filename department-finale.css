@@ -1,4 +1,4 @@
-﻿#finale {
+#finale {
   padding:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;
   border:0;background:#160927;color:#ffe5ae;font:18px Georgia,serif;text-align:center;
 }
@@ -31,7 +31,8 @@
 #finale .final-menu{position:relative;display:grid;justify-items:center;gap:7px;padding:22px;background:radial-gradient(ellipse,#5c256788,transparent 70%)}
 .final-menu img{width:min(75vw,580px,94vh)}
 #finale .final-menu h2{font-size:clamp(21px,4vmin,37px);margin:0}
-.final-menu small{margin-bottom:14px;color:#efc1ff}
+.final-menu small{margin-bottom:8px;color:#efc1ff}
+.final-menu .run-summary{margin:0 0 12px;font:600 .78em system-ui;letter-spacing:.06em;color:#e8d3ff;opacity:.92}
 #finale.legend .final-menu small{color:#ffdd73}
 #finale .credits{background:#231132;color:#ffe3b8;border-color:#c787cf}
 .credits p{line-height:1.6}
@@ -70,4 +71,6 @@
   list-style:none;margin:.6em 0 1em;padding:0 0 .85em;border-bottom:1px solid #aa834c;
   font:bold clamp(14px,2.3vmin,20px)/1.65 Georgia;color:#ffe3a0;letter-spacing:.045em;
 }
+#finale .credits .npc-credit-label {display:block;margin-top:.35em;font-size:.66em;opacity:.88}
+#finale .credits .npc-credit {margin:.2em 0 .6em;font-size:.82em;letter-spacing:.06em;color:#f1d3ff}
 @media(max-height:490px){#finale .graduate-photo{width:58px}}
