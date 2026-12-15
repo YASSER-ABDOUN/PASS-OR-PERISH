@@ -66,6 +66,7 @@ function reset(){
   fx.reset();
   bolts.length=0;
   keys.clear();
+  updateTouchLabels();
 }
 reset();
 const battlePause=document.getElementById("battle-pause");
@@ -169,6 +170,72 @@ document.querySelector("#touch-fight [data-action='pause']")?.addEventListener("
   if(state==="Paused")resumeFight();
   else pauseFight();
 });
+function updateTouchLabels(){
+  const qBtn = document.querySelector("#touch-fight [data-key='KeyQ'] .tf-label");
+  const eBtn = document.querySelector("#touch-fight [data-key='KeyE'] .tf-label");
+  if(qBtn && active?.skills) qBtn.textContent = active.skills[0];
+  if(eBtn && active?.skills) eBtn.textContent = active.skills[1];
+}
+
+const joystick = document.getElementById("touch-joystick");
+const joyBall = joystick?.querySelector(".joy-ball");
+if(joystick && joyBall){
+  let joyId = null;
+  const rect = () => joystick.getBoundingClientRect();
+  joystick.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    if(!loaded || state) return;
+    joyId = e.pointerId;
+    joystick.setPointerCapture(joyId);
+    handleJoy(e);
+  });
+  joystick.addEventListener("pointermove", e => {
+    if(e.pointerId !== joyId) return;
+    handleJoy(e);
+  });
+  const releaseJoy = e => {
+    if(e && e.pointerId !== joyId) return;
+    joyId = null;
+    keys.delete("ArrowLeft");
+    keys.delete("ArrowRight");
+    keys.delete("ArrowUp");
+    joyBall.style.transform = "translate(0px,0px)";
+  };
+  joystick.addEventListener("pointerup", releaseJoy);
+  joystick.addEventListener("pointercancel", releaseJoy);
+
+  function handleJoy(e){
+    const r = rect();
+    const cx = r.left + r.width/2;
+    const cy = r.top + r.height/2;
+    const dx = e.clientX - cx;
+    const dy = e.clientY - cy;
+    const dist = Math.hypot(dx, dy);
+    const maxR = 36;
+    const ang = Math.atan2(dy, dx);
+    const clampedDist = Math.min(maxR, dist);
+    const jx = Math.cos(ang) * clampedDist;
+    const jy = Math.sin(ang) * clampedDist;
+    joyBall.style.transform = `translate(${jx}px, ${jy}px)`;
+
+    if(dx < -12){
+      keys.add("ArrowLeft");
+      keys.delete("ArrowRight");
+    } else if(dx > 12){
+      keys.add("ArrowRight");
+      keys.delete("ArrowLeft");
+    } else {
+      keys.delete("ArrowLeft");
+      keys.delete("ArrowRight");
+    }
+
+    if(dy < -18){
+      keys.add("ArrowUp");
+    } else {
+      keys.delete("ArrowUp");
+    }
+  }
+}
 addEventListener("keyup",e=>keys.delete(gameCode(e)));
 addEventListener("blur",()=>{keys.clear(); clearTouchFight(); pauseFight();});
 
